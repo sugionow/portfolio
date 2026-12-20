@@ -571,14 +571,16 @@ export default function Home() {
                       <SocialButtons />
                     </div>
                   </div>
-                  <Image
-                    src={profile.photoContact}
-                    alt=""
-                    width={672}
-                    height={1422}
-                    sizes="160px"
-                    className="h-64 w-auto object-contain object-bottom sm:h-72"
-                  />
+                  <div className="relative h-60 w-36 overflow-hidden sm:h-80 sm:w-60">
+                    <Image
+                      src={profile.photoContact}
+                      alt=""
+                      width={672}
+                      height={1422}
+                      sizes="(min-width: 640px) 240px, 144px"
+                      className="absolute top-3 left-0 h-auto w-full"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
