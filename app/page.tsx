@@ -247,18 +247,18 @@ export default function Home() {
         <section id="about" className="bg-soft py-24 lg:py-32">
           <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
             <div className="relative mx-auto w-full max-w-md">
-              <div className="relative overflow-hidden rounded-[2rem] bg-panel pt-10">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-line bg-card">
                 <div
                   aria-hidden
-                  className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.12)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.12)_1px,transparent_1px)] [background-size:32px_32px]"
+                  className="absolute inset-0 bg-[linear-gradient(var(--line)_1px,transparent_1px),linear-gradient(90deg,var(--line)_1px,transparent_1px)] [background-size:32px_32px]"
                 />
                 <Image
                   src={profile.photoAbout}
                   alt="Sugiono smiling, hands in pockets"
                   width={672}
                   height={1422}
-                  sizes="(min-width: 1024px) 448px, 90vw"
-                  className="relative mx-auto h-[520px] w-auto object-contain object-bottom"
+                  sizes="(min-width: 1024px) 420px, 85vw"
+                  className="absolute top-[6%] left-1/2 h-auto w-[92%] max-w-none -translate-x-1/2"
                 />
               </div>
               <div className="absolute -right-3 bottom-8 rounded-2xl border border-line bg-card px-5 py-4 shadow-card-lg sm:-right-8">
