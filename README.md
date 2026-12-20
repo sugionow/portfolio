@@ -1,105 +1,112 @@
 # Sugiono Portfolio
 
-Portfolio website for Sugiono, a backend web developer focused on enterprise systems, REST APIs, and operational web applications.
+Personal portfolio of Sugiono, a fullstack developer who builds enterprise web systems end to end: database design and REST APIs with Laravel, through to responsive React dashboards used by operational teams.
 
 Live site: [https://sugiono.my.id](https://sugiono.my.id)
 
-## Overview
-
-This project is a personal portfolio built with Next.js, React, and Tailwind CSS. It highlights Sugiono's background, selected work, tech stack, experience, and contact information in a clean card-based layout with light and dark mode.
-
 ## Preview
 
-![Sugiono Portfolio Preview](public/preview.png)
+| Light | Dark |
+| --- | --- |
+| ![Sugiono Portfolio, light mode](public/preview.png) | ![Sugiono Portfolio, dark mode](public/preview-dark.png) |
 
-The site presents:
+## Design
 
-- developer profile and role highlights
-- hero section with profile photo and quick links
-- light / dark mode toggle (remembers the visitor's choice)
-- About Me, experience, and project showcase
-- tech stack section with responsive card layout
-- direct links to GitHub, LinkedIn, email, and resume
+The layout follows the Developer X template as its reference, re-colored to Sugiono's brand guideline.
+
+- **Hero**: a centered "Fullstack Developer" headline with the portrait in the middle on a navy-to-slate circle, floating React / Laravel / MySQL chips, a short intro with Hire me and CV buttons, stat cards, and a running keyword band
+- **Sections**: Quick links, About, Services (frontend, backend, data) with a tools marquee, Portfolio (one featured project plus four cards), a call-to-action band, the Experience timeline, Contact, and Footer
+- **Light / dark mode**: follows the system setting on the first visit and remembers the visitor's choice
+- **Motion**: gentle fade-in on scroll, with marquees that stop when `prefers-reduced-motion` is set
+- **Typography**: Plus Jakarta Sans for the interface and JetBrains Mono for code-style labels
+
+### Brand
+
+The logo mark is two 45° pills that form an "S". It appears in the navbar and as the favicon (`app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`). The SVG favicon switches to its dark version automatically.
+
+| Token | Color | Use |
+| --- | --- | --- |
+| Ink | `#151413` | Headings, logo, dark-mode background |
+| Navy | `#2A4365` | Accent, primary buttons, bands and panels |
+| Slate | `#64748B` | Secondary tone, gradient end |
+| Ground | `#F5F2EB` | Light-mode background, dark-mode text |
+
+All colors are defined as CSS variables in `app/globals.css` (`:root` for light mode, `.dark` for dark mode) and exposed to Tailwind through `@theme inline`. They were checked against WCAG contrast:
+
+- Muted text uses a deeper slate, `#5B6577`, so it reaches 4.5:1 on the ground color.
+- In dark mode the accent becomes a light navy, `#9DB2D3`, with dark text on primary buttons.
 
 ## Profile
 
 - Name: Sugiono
-- Role: Backend Web Developer
-- Secondary focus: Laravel Developer
+- Role: Fullstack Developer (Laravel, React, MySQL / SQL Server)
 - Website: [https://sugiono.my.id](https://sugiono.my.id)
 - GitHub: [https://github.com/sugionow](https://github.com/sugionow)
 - LinkedIn: [https://linkedin.com/in/sugiono-gio-b92b2617b](https://linkedin.com/in/sugiono-gio-b92b2617b)
 - Email: [soegiono1998@gmail.com](mailto:soegiono1998@gmail.com)
 
-## Tech Stack
-
-- Next.js 16
-- React 19
-- TypeScript
-- Tailwind CSS 4
-- Framer Motion
-- Lucide & React Icons
-
 ## Featured Work
 
-- GOC Career Portal
-  Recruitment platform for vacancies, candidate pipelines, and hiring workflows.
-- e-Retur Distributor System
-  Return workflow platform for distributor submission, tracking, and history.
-- e-Claim Promo Portal
-  Claim submission system with validation and document-based workflow.
-- IT Asset Management System
-  Internal system for tracking and reporting company assets.
+- **GOC Career Portal**: a recruitment platform for vacancies, candidate pipelines and hiring workflows
+- **E-Retur Management System**: distributor return submission, tracking and history
+- **GOECLAIM Claim Management**: promo claim submission with document validation
+- **Sales Monitoring Dashboard**: reporting on sales performance and distribution
+- **IT Asset Management System**: asset registration, lifecycle tracking and reporting
 
-## Local Development
+## Tech Stack
 
-Install dependencies:
+- Next.js 16 (App Router, Turbopack)
+- React 19 and TypeScript
+- Tailwind CSS 4
+- Framer Motion
+- Lucide and React Icons
+- Self-hosted Devicon SVGs for the tools marquee
 
-```bash
-npm install
-```
+## Editing Content
 
-Run the development server:
+All text lives in `lib/data.ts`. This includes the profile, stats, services, tech stack, projects, experience and navigation links. Edit that file to update the site without touching the layout.
 
-```bash
-npm run dev
-```
+The photos are transparent WebP files in `public/images/`:
 
-Open `http://localhost:3000` in your browser.
-
-## Production Commands
-
-Build the project:
-
-```bash
-npm run build
-```
-
-Start the production server:
-
-```bash
-npm run start
-```
-
-Lint the project:
-
-```bash
-npm run lint
-```
+- `sugiono-hero.webp`
+- `sugiono-pose-1.webp`
+- `sugiono-pose-3.webp`
+- `sugiono-pose-4.webp`
 
 ## Project Structure
 
 ```text
-app/                    Next.js app router entry
-components/             top-level client shell
-public/                 static assets, resume, images, video, 3D assets
-sugiono-3d/             portfolio sections, styles, animation, 3D logic
+app/
+  layout.tsx          fonts, metadata, theme script
+  page.tsx            all page sections
+  globals.css         brand color tokens, marquee and utility styles
+  icon.svg            favicon (adapts to light/dark)
+  favicon.ico         fallback favicon
+  apple-icon.png      iOS home-screen icon
+components/
+  navbar.tsx          header, logo, mobile menu
+  logo-mark.tsx       S pill logo mark
+  theme-toggle.tsx    light/dark switch
+  contact-form.tsx    contact form (opens the mail app)
+  reveal.tsx          scroll fade-in wrapper
+lib/
+  data.ts             site content
+public/
+  images/             photos and project previews
+  icons/              tech stack icons
+  sugiono-cv.docx     resume
+```
+
+## Local Development
+
+```bash
+npm install
+npm run dev       # http://localhost:3000
+npm run build     # production build
+npm run start     # serve the production build
+npm run lint
 ```
 
 ## Deployment
 
-This portfolio is intended to be deployed to Sugiono's public domain:
-
-- Production URL: [https://sugiono.my.id](https://sugiono.my.id)
-
-If you deploy using a platform such as Vercel, make sure the production branch points to `main` and the custom domain is connected to `sugiono.my.id`.
+The site is deployed on Vercel. The production branch is `main`, which serves [https://sugiono.my.id](https://sugiono.my.id). Each push to `main` triggers a new deployment.

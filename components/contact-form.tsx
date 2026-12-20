@@ -50,7 +50,7 @@ export default function ContactForm({ email }: { email: string }) {
       <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
         <button
           type="submit"
-          className="inline-flex items-center gap-2 rounded-full bg-accent px-8 py-4 font-semibold text-white shadow-card transition hover:-translate-y-0.5 hover:bg-accent-hover"
+          className="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 font-semibold text-on-primary shadow-card transition hover:-translate-y-0.5 hover:bg-primary-hover"
         >
           Send message <Send className="size-4" />
         </button>

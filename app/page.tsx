@@ -14,6 +14,7 @@ import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import Navbar from "@/components/navbar";
 import Reveal from "@/components/reveal";
 import ContactForm from "@/components/contact-form";
+import { CountUp, RiseWord, SplitChars, WordsReveal } from "@/components/animated-text";
 import {
   companies,
   experiences,
@@ -49,7 +50,7 @@ const bandWords = [
 ];
 
 const btnPrimary =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 font-semibold text-white shadow-card transition hover:-translate-y-0.5 hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 font-semibold text-on-primary shadow-card transition hover:-translate-y-0.5 hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 const btnSecondary =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-line bg-card px-7 py-3.5 font-semibold text-ink shadow-card transition hover:-translate-y-0.5 hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
@@ -64,7 +65,7 @@ function Eyebrow({ children }: { children: string }) {
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
     <h2 className="text-4xl leading-[1.15] font-extrabold tracking-tight text-ink sm:text-5xl">
-      {children}
+      {typeof children === "string" ? <WordsReveal text={children} /> : children}
     </h2>
   );
 }
@@ -79,7 +80,7 @@ function SocialButtons() {
           target={href.startsWith("http") ? "_blank" : undefined}
           rel="noreferrer"
           aria-label={label}
-          className="grid size-11 place-items-center rounded-xl bg-accent text-white transition hover:-translate-y-0.5 hover:bg-accent-hover"
+          className="grid size-11 place-items-center rounded-xl bg-primary text-on-primary transition hover:-translate-y-0.5 hover:bg-primary-hover"
         >
           <Icon className="size-[18px]" />
         </a>
@@ -92,7 +93,7 @@ function Tag({ children, solid = false }: { children: string; solid?: boolean })
   return (
     <span
       className={`rounded-full px-3.5 py-1.5 text-xs font-semibold ${
-        solid ? "bg-accent text-white" : "bg-accent-soft text-accent"
+        solid ? "bg-panel text-white" : "bg-accent-soft text-accent"
       }`}
     >
       {children}
@@ -128,23 +129,23 @@ export default function Home() {
               </span>
             </Reveal>
 
-            <Reveal delay={0.05}>
-              <h1 className="relative z-0 mt-6 text-center text-[clamp(3.1rem,11vw,9rem)] leading-[0.88] font-extrabold tracking-[-0.045em]">
-                <span className="sr-only">Sugiono, </span>
-                <span className="block text-ink">Fullstack</span>
-                <span className="text-gradient block pb-[0.08em]">Developer</span>
-              </h1>
-            </Reveal>
+            <h1 className="relative z-0 mt-6 text-center text-[clamp(3.1rem,11vw,9rem)] leading-[0.88] font-extrabold tracking-[-0.045em]">
+              <span className="sr-only">Sugiono, Fullstack Developer</span>
+              <SplitChars text="Fullstack" className="block text-ink" delay={0.1} />
+              <RiseWord className="text-gradient inline-block" delay={0.45}>
+                Developer
+              </RiseWord>
+            </h1>
 
             {/* Photo, centered and overlapping the headline */}
             <div className="relative z-10 mx-auto -mt-[clamp(1.5rem,6vw,5.5rem)] w-[min(82vw,380px)]">
               <div
                 aria-hidden
-                className="absolute inset-x-[4%] bottom-0 aspect-square rounded-full bg-gradient-to-b from-accent to-cyan-400 opacity-90 dark:opacity-80"
+                className="absolute inset-x-[4%] bottom-0 aspect-square rounded-full bg-brand-gradient opacity-90 dark:opacity-80"
               />
               <div
                 aria-hidden
-                className="absolute inset-x-[-10%] bottom-[-6%] aspect-square rounded-full bg-accent/30 blur-3xl"
+                className="absolute inset-x-[-10%] bottom-[-6%] aspect-square rounded-full bg-panel/30 blur-3xl"
               />
               <Image
                 src={profile.photo}
@@ -190,7 +191,7 @@ export default function Home() {
               <Reveal delay={0.25} className="grid grid-cols-2 gap-4 lg:grid-cols-1">
                 {stats.slice(0, 2).map((s) => (
                   <div key={s.label} className="rounded-3xl border border-line bg-card/90 p-5 shadow-card-lg backdrop-blur">
-                    <p className="text-4xl font-extrabold text-ink">{s.value}</p>
+                    <p className="text-4xl font-extrabold text-ink"><CountUp value={s.value} /></p>
                     <p className="mt-1 text-sm text-muted">{s.label}</p>
                   </div>
                 ))}
@@ -199,7 +200,7 @@ export default function Home() {
           </div>
 
           {/* Keyword band */}
-          <div className="relative z-30 overflow-hidden bg-accent py-4 text-white">
+          <div className="relative z-30 overflow-hidden bg-panel py-4 text-white">
             <ul className="marquee-track-fast flex w-max items-center gap-8 font-mono text-sm font-medium tracking-wider uppercase sm:text-base">
               {band.map((w, i) => (
                 <li key={`${w}-${i}`} aria-hidden={i >= bandWords.length} className="flex items-center gap-8">
@@ -246,7 +247,7 @@ export default function Home() {
         <section id="about" className="bg-soft py-24 lg:py-32">
           <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
             <div className="relative mx-auto w-full max-w-md">
-              <div className="relative overflow-hidden rounded-[2rem] bg-accent pt-10">
+              <div className="relative overflow-hidden rounded-[2rem] bg-panel pt-10">
                 <div
                   aria-hidden
                   className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.12)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.12)_1px,transparent_1px)] [background-size:32px_32px]"
@@ -281,7 +282,7 @@ export default function Home() {
               <div className="mt-9 grid grid-cols-3 gap-4">
                 {stats.map((s) => (
                   <div key={s.label} className="rounded-3xl border border-line bg-card p-5 shadow-card">
-                    <p className="text-3xl font-extrabold text-ink sm:text-4xl">{s.value}</p>
+                    <p className="text-3xl font-extrabold text-ink sm:text-4xl"><CountUp value={s.value} /></p>
                     <p className="mt-2 text-sm text-muted">{s.label}</p>
                   </div>
                 ))}
@@ -320,7 +321,7 @@ export default function Home() {
                 return (
                   <div key={s.title}>
                     <article className="relative h-full rounded-3xl border border-line bg-card p-8 shadow-card transition hover:-translate-y-1 hover:border-accent hover:shadow-card-lg">
-                      <span className="grid size-14 place-items-center rounded-2xl bg-accent text-white shadow-card">
+                      <span className="grid size-14 place-items-center rounded-2xl bg-panel text-white shadow-card">
                         <Icon className="size-6" />
                       </span>
                       <h3 className="mt-6 text-2xl font-bold text-ink">{s.title}</h3>
@@ -441,7 +442,7 @@ export default function Home() {
         <section aria-label="Work with me" className="py-24 lg:py-28">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div>
-              <div className="relative overflow-hidden rounded-[2rem] bg-accent px-8 pt-12 text-white sm:px-14 md:pb-0 lg:pt-16">
+              <div className="relative overflow-hidden rounded-[2rem] bg-panel px-8 pt-12 text-white sm:px-14 md:pb-0 lg:pt-16">
                 <div
                   aria-hidden
                   className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.1)_1px,transparent_1px)] [background-size:36px_36px]"
@@ -458,7 +459,7 @@ export default function Home() {
                     <div className="mt-8 flex flex-wrap gap-3">
                       <a
                         href="#contact"
-                        className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-7 py-3.5 font-semibold text-[#075fe4] transition hover:-translate-y-0.5"
+                        className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-7 py-3.5 font-semibold text-panel transition hover:-translate-y-0.5"
                       >
                         Start a project <ArrowUpRight className="size-5" />
                       </a>
@@ -593,7 +594,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1.2fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-4">
-              <span className="size-16 overflow-hidden rounded-full bg-gradient-to-b from-accent to-cyan-400">
+              <span className="size-16 overflow-hidden rounded-full bg-brand-gradient">
                 <Image
                   src={profile.photo}
                   alt=""

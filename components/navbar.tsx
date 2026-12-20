@@ -53,7 +53,7 @@ export default function Navbar() {
           <ThemeToggle />
           <a
             href="#contact"
-            className="hidden rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white shadow-card transition hover:-translate-y-0.5 hover:bg-accent-hover sm:inline-block"
+            className="hidden rounded-full bg-primary px-6 py-3 text-sm font-semibold text-on-primary shadow-card transition hover:-translate-y-0.5 hover:bg-primary-hover sm:inline-block"
           >
             Hire me
           </a>
