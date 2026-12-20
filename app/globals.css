@@ -113,8 +113,55 @@ label[for] {
   border-radius: 8px;
 }
 
+/* Tech logo marquee: rows run in alternating directions and the cards
+   bob up and down out of phase, so the strip moves in a zigzag */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes zig {
+  from {
+    transform: translateY(-5px);
+  }
+  to {
+    transform: translateY(5px);
+  }
+}
+
+.marquee-row {
+  animation: marquee var(--marquee-speed, 40s) linear infinite;
+}
+
+.marquee-row[data-dir="right"] {
+  animation-direction: reverse;
+}
+
+.marquee-item {
+  animation: zig 1.8s var(--ease-out) infinite alternate;
+}
+
+.marquee-item:nth-child(even) {
+  animation-delay: -1.8s;
+}
+
+.marquee:hover .marquee-row,
+.marquee:hover .marquee-item,
+.marquee:focus-within .marquee-row,
+.marquee:focus-within .marquee-item {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .marquee-row,
+  .marquee-item {
+    animation: none;
   }
 }

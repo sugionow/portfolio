@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { navLinks } from "@/lib/data";
 import LogoMark from "./logo-mark";
@@ -9,6 +10,24 @@ import ThemeToggle from "./theme-toggle";
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("#home");
+
+  // Scrollspy: mark the section that crosses the upper third of the screen
+  useEffect(() => {
+    const sections = navLinks
+      .map((l) => document.querySelector<HTMLElement>(l.href))
+      .filter((el): el is HTMLElement => el !== null);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+        }
+      },
+      { rootMargin: "-30% 0px -65% 0px" },
+    );
+    sections.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -35,16 +54,30 @@ export default function Navbar() {
         </a>
 
         <ul className="hidden items-center gap-8 lg:flex">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="text-[15px] font-medium text-body transition-colors duration-150 hover:text-ink"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = active === link.href;
+            return (
+              <li key={link.href} className="relative">
+                <a
+                  href={link.href}
+                  aria-current={isActive ? "true" : undefined}
+                  className={`text-[15px] font-medium transition-colors duration-150 hover:text-ink ${
+                    isActive ? "text-ink" : "text-body"
+                  }`}
+                >
+                  {link.label}
+                </a>
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-indicator"
+                    aria-hidden="true"
+                    className="absolute inset-x-0 -bottom-1.5 h-0.5 rounded-full bg-accent"
+                    transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                  />
+                )}
+              </li>
+            );
+          })}
         </ul>
 
         <div className="flex items-center gap-2">

@@ -12,7 +12,19 @@ import {
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import LogoMark, { MARK_PILLS, MARK_STROKE } from "@/components/logo-mark";
 import Navbar from "@/components/navbar";
-import Reveal from "@/components/reveal";
+import {
+  CountUp,
+  FadeIn,
+  HeadlineLines,
+  HeroPhoto,
+  HeroPills,
+  Reveal,
+  RevealGroup,
+  RevealItem,
+  ScrollProgress,
+  ScrollRise,
+  TimelineRail,
+} from "@/components/motion";
 import ContactForm from "@/components/contact-form";
 import {
   companies,
@@ -109,58 +121,48 @@ function WindowFrame({ children }: { children: React.ReactNode }) {
 
 export default function Home() {
   const [featured, ...otherProjects] = projects;
+  // Three rows for the zigzag marquee
+  const toolRows = [techStack.slice(0, 5), techStack.slice(5, 10), techStack.slice(10)];
 
   return (
     <>
       <Navbar />
+      <ScrollProgress />
 
       <main>
         {/* ---------------- Hero ---------------- */}
-        <section id="home" className="relative overflow-hidden border-b border-line pt-28 sm:pt-32">
-          <div className="relative mx-auto max-w-7xl px-6 sm:px-8">
-            <Reveal className="relative z-10">
-              <p className="text-center text-base text-body">I&apos;m Sugiono, open to new projects</p>
-              <h1 className="mt-4 text-center text-[clamp(3rem,10.5vw,8.5rem)] leading-[0.92] font-semibold tracking-[-0.04em] text-ink">
+        <section id="home" className="relative overflow-hidden border-b border-line pt-24 sm:pt-28 lg:pt-24">
+          {/* Sizes follow the viewport height so the whole hero fits on a laptop screen */}
+          <div className="relative mx-auto flex max-w-7xl flex-col px-6 sm:px-8 lg:block">
+            <div className="relative z-10 order-1">
+              <FadeIn>
+                <p className="text-center text-base text-body">I&apos;m Sugiono, open to new projects</p>
+              </FadeIn>
+              <h1 className="mt-3 text-center text-[clamp(2.75rem,min(10.5vw,15svh),8.5rem)] leading-[0.92] font-semibold tracking-[-0.04em] text-ink">
                 <span className="sr-only">Sugiono, </span>
-                <span className="block">Fullstack</span>
-                <span className="block">Developer</span>
+                <HeadlineLines lines={["Fullstack", "Developer"]} />
               </h1>
-            </Reveal>
-
-            {/* The moment: portrait over the logo's two pills */}
-            <div className="relative mx-auto -mt-[clamp(1rem,5vw,4.5rem)] w-[min(80vw,380px)]">
-              <svg
-                viewBox="0 0 64 64"
-                aria-hidden="true"
-                className="absolute bottom-[2%] left-1/2 z-0 w-[124%] -translate-x-1/2"
-              >
-                {MARK_PILLS.map((p, i) => (
-                  <line
-                    key={p.y1}
-                    {...p}
-                    stroke={i === 0 ? "#64748B" : "#2A4365"}
-                    strokeWidth={MARK_STROKE}
-                    strokeLinecap="round"
-                  />
-                ))}
-              </svg>
-              <Image
-                src={profile.photo}
-                alt="Sugiono in a navy suit with arms crossed"
-                width={1200}
-                height={1600}
-                preload
-                sizes="(min-width: 640px) 380px, 80vw"
-                className="relative z-20 w-full [mask-image:linear-gradient(to_bottom,black_86%,transparent)]"
-              />
             </div>
 
-            {/* Intro and figures: below the photo on mobile, beside it on desktop */}
-            <div className="relative z-30 -mt-8 grid gap-4 pb-12 lg:absolute lg:inset-x-8 lg:bottom-16 lg:mt-0 lg:grid-cols-[minmax(0,360px)_1fr_minmax(0,240px)] lg:items-end lg:pb-0">
-              <Reveal
-                delay={0.1}
-                className={`${card} p-6 lg:border-0 lg:bg-transparent lg:p-0`}
-              >
+            {/* The moment: portrait over the logo's two pills, which draw in and drift on scroll */}
+            <div className="relative order-3 mx-auto mt-10 w-[min(76vw,340px)] lg:-mt-[clamp(1rem,4.5vw,4.5rem)] lg:w-[min(380px,44svh)]">
+              <HeroPills pills={MARK_PILLS} stroke={MARK_STROKE} />
+              <HeroPhoto>
+                <Image
+                  src={profile.photo}
+                  alt="Sugiono in a navy suit with arms crossed"
+                  width={1200}
+                  height={1600}
+                  preload
+                  sizes="(min-width: 1024px) 380px, 76vw"
+                  className="w-full [mask-image:linear-gradient(to_bottom,black_86%,transparent)]"
+                />
+              </HeroPhoto>
+            </div>
+
+            {/* Intro and figures: under the headline on mobile, beside the photo on desktop */}
+            <div className="relative z-30 order-2 mt-8 grid gap-6 lg:absolute lg:inset-x-8 lg:bottom-12 lg:mt-0 lg:grid-cols-[minmax(0,360px)_1fr_minmax(0,240px)] lg:items-end">
+              <FadeIn delay={0.55}>
                 <p className="flex flex-wrap gap-x-2 font-mono text-sm text-accent">
                   {["<Frontend />", "<Backend />", "<Database />"].map((t) => (
                     <span key={t} className="whitespace-nowrap">{t}</span>
@@ -175,28 +177,28 @@ export default function Home() {
                     Download CV <Download className="size-[18px]" />
                   </a>
                 </div>
-              </Reveal>
+              </FadeIn>
               <div className="hidden lg:block" />
-              <Reveal delay={0.15} className="grid grid-cols-2 gap-4 lg:grid-cols-1">
+              <FadeIn delay={0.7} className="grid grid-cols-2 gap-4 lg:grid-cols-1">
                 {stats.slice(0, 2).map((s) => (
-                  <div key={s.label} className={`${card} p-5`}>
-                    <p className="text-3xl font-medium tabular-nums text-ink">{s.value}</p>
+                  <div key={s.label} className={`${card} bg-card/90 p-5 backdrop-blur-sm`}>
+                    <CountUp value={s.value} className="text-3xl font-medium tabular-nums text-ink" />
                     <p className="mt-1 text-sm text-muted">{s.label}</p>
                   </div>
                 ))}
-              </Reveal>
+              </FadeIn>
             </div>
           </div>
         </section>
 
         {/* ---------------- Quick links ---------------- */}
         <section aria-label="Quick links" className="py-16">
-          <div className="mx-auto grid max-w-7xl gap-4 px-6 sm:px-8 md:grid-cols-3">
+          <RevealGroup className="mx-auto grid max-w-7xl gap-4 px-6 sm:px-8 md:grid-cols-3">
             {[
               { title: "About me", text: "Fullstack developer based in Jakarta, Indonesia", href: "#about", cta: "Learn more" },
               { title: "My work", text: "Enterprise platforms used by real operational teams", href: "#portfolio", cta: "Browse portfolio" },
             ].map((item) => (
-              <div key={item.title} className={`${card} flex flex-col justify-between gap-6 p-6`}>
+              <RevealItem key={item.title} className={`${card} flex flex-col justify-between gap-6 p-6 transition-colors duration-150 hover:border-line-strong`}>
                 <div>
                   <h2 className="text-lg font-medium text-ink">{item.title}</h2>
                   <p className="mt-1 text-body">{item.text}</p>
@@ -204,22 +206,22 @@ export default function Home() {
                 <a href={item.href} className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline">
                   {item.cta} <ArrowUpRight className="size-4" />
                 </a>
-              </div>
+              </RevealItem>
             ))}
-            <div className={`${card} flex flex-col justify-between gap-6 p-6`}>
+            <RevealItem className={`${card} flex flex-col justify-between gap-6 p-6 transition-colors duration-150 hover:border-line-strong`}>
               <div>
                 <h2 className="text-lg font-medium text-ink">Follow me</h2>
                 <p className="mt-1 text-body">Code, career updates and contact</p>
               </div>
               <SocialButtons />
-            </div>
-          </div>
+            </RevealItem>
+          </RevealGroup>
         </section>
 
         {/* ---------------- About ---------------- */}
-        <section id="about" className="border-y border-line bg-soft py-24 lg:py-32">
+        <section id="about" className="border-y border-line bg-soft py-20 lg:py-28">
           <div className="mx-auto grid max-w-7xl gap-12 px-6 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
-            <div className="relative mx-auto w-full max-w-md">
+            <Reveal className="relative mx-auto w-full max-w-md">
               <div className={`${panel} overflow-hidden pt-8`}>
                 <Image
                   src={profile.photoAbout}
@@ -236,9 +238,9 @@ export default function Home() {
                   <MapPin className="size-4 text-muted" /> Jakarta, Indonesia
                 </p>
               </div>
-            </div>
+            </Reveal>
 
-            <div>
+            <Reveal delay={0.1}>
               <Eyebrow>About me</Eyebrow>
               <SectionTitle>One developer for the whole stack, since 2020</SectionTitle>
               {profile.about.map((p) => (
@@ -250,7 +252,9 @@ export default function Home() {
                 {stats.map((s) => (
                   <div key={s.label} className={`${card} flex flex-col-reverse p-5`}>
                     <dt className="mt-1 text-sm text-muted">{s.label}</dt>
-                    <dd className="text-3xl font-medium tabular-nums text-ink">{s.value}</dd>
+                    <dd>
+                      <CountUp value={s.value} className="text-3xl font-medium tabular-nums text-ink" />
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -262,27 +266,27 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </Reveal>
           </div>
         </section>
 
         {/* ---------------- Services / tools ---------------- */}
-        <section id="services" className="py-24 lg:py-32">
+        <section id="services" className="py-20 lg:py-28">
           <div className="mx-auto max-w-7xl px-6 sm:px-8">
-            <div className="max-w-2xl">
+            <Reveal className="max-w-2xl">
               <Eyebrow>What I do</Eyebrow>
               <SectionTitle>Fullstack, from the database to the interface</SectionTitle>
               <p className="mt-5 text-lg text-body">
                 I take a feature from requirement to production across every layer, so nothing gets lost between teams.
               </p>
-            </div>
+            </Reveal>
 
-            <div className="mt-12 grid gap-4 lg:grid-cols-3">
+            <RevealGroup className="mt-12 grid gap-4 lg:grid-cols-3">
               {services.map((s) => {
                 const Icon = serviceIcons[s.key as keyof typeof serviceIcons];
                 return (
-                  <article key={s.title} className={`${card} p-6`}>
-                    <span className="grid size-10 place-items-center rounded-[10px] border border-line bg-soft text-ink">
+                  <RevealItem as="article" key={s.title} className={`${card} group p-6 transition-colors duration-150 hover:border-line-strong`}>
+                    <span className="grid size-10 place-items-center rounded-[10px] border border-line bg-soft text-ink transition-[background-color,color,transform] duration-300 group-hover:-rotate-6 group-hover:bg-primary group-hover:text-on-primary">
                       <Icon className="size-[18px]" />
                     </span>
                     <h3 className="mt-5 text-xl font-medium text-ink">{s.title}</h3>
@@ -294,30 +298,49 @@ export default function Home() {
                         </li>
                       ))}
                     </ul>
-                  </article>
+                  </RevealItem>
                 );
               })}
-            </div>
+            </RevealGroup>
 
-            <div id="skills" className="mt-16">
+          </div>
+
+          <div id="skills" className="mt-16">
+            <Reveal className="mx-auto max-w-7xl px-6 sm:px-8">
               <h3 className="text-lg font-medium text-ink">Tools I use every day</h3>
-              <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
-                {techStack.map((t) => (
-                  <li key={t.name} className="flex items-center gap-3 rounded-[10px] border border-line bg-card px-3 py-3">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={t.icon} alt="" width={20} height={20} className="size-5" />
-                    <span className="text-sm font-medium text-ink">{t.name}</span>
-                  </li>
-                ))}
-              </ul>
+            </Reveal>
+            <div className="marquee mt-6 space-y-3 overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+              {toolRows.map((row, r) => (
+                <ul
+                  key={r}
+                  data-dir={r % 2 ? "right" : "left"}
+                  style={{ "--marquee-speed": `${36 + r * 6}s` } as React.CSSProperties}
+                  className="marquee-row flex w-max gap-3 py-1.5"
+                >
+                  {[...row, ...row, ...row, ...row].map((t, i) => (
+                    <li
+                      key={`${t.name}-${i}`}
+                      aria-hidden={i >= row.length}
+                      className="marquee-item flex w-52 shrink-0 items-center gap-3 rounded-[10px] border border-line bg-card px-4 py-3"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={t.icon} alt="" width={24} height={24} className="size-6" />
+                      <span>
+                        <span className="block text-sm font-medium text-ink">{t.name}</span>
+                        <span className="block text-xs text-muted">{t.note}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ))}
             </div>
           </div>
         </section>
 
         {/* ---------------- Portfolio ---------------- */}
-        <section id="portfolio" className="border-y border-line bg-soft py-24 lg:py-32">
+        <section id="portfolio" className="border-y border-line bg-soft py-20 lg:py-28">
           <div className="mx-auto max-w-7xl px-6 sm:px-8">
-            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div className="max-w-2xl">
                 <Eyebrow>My portfolio</Eyebrow>
                 <SectionTitle>Take a look at the latest projects I&apos;ve done</SectionTitle>
@@ -325,10 +348,11 @@ export default function Home() {
               <a href={profile.github} target="_blank" rel="noreferrer" className={`${btnSecondary} shrink-0`}>
                 <FaGithub className="size-[18px]" /> View GitHub
               </a>
-            </div>
+            </Reveal>
 
             {/* Featured project */}
-            <article className={`${card} mt-12 grid overflow-hidden lg:grid-cols-[1.3fr_1fr]`}>
+            <Reveal className="mt-12">
+            <article className={`${card} group grid overflow-hidden transition-colors duration-150 hover:border-line-strong lg:grid-cols-[1.3fr_1fr]`}>
               <div className="lg:border-r lg:border-line">
                 <WindowFrame>
                   <Image
@@ -337,7 +361,7 @@ export default function Home() {
                     width={1200}
                     height={750}
                     sizes="(min-width: 1024px) 720px, 100vw"
-                    className="aspect-[16/10] w-full object-cover object-top"
+                    className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                 </WindowFrame>
               </div>
@@ -352,10 +376,11 @@ export default function Home() {
                 </div>
               </div>
             </article>
+            </Reveal>
 
-            <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <RevealGroup className="mt-4 grid gap-4 md:grid-cols-2">
               {otherProjects.map((p) => (
-                <article key={p.title} className={`${card} overflow-hidden`}>
+                <RevealItem as="article" key={p.title} className={`${card} group overflow-hidden transition-colors duration-150 hover:border-line-strong`}>
                   <WindowFrame>
                     <Image
                       src={p.image}
@@ -363,7 +388,7 @@ export default function Home() {
                       width={1200}
                       height={750}
                       sizes="(min-width: 768px) 600px, 100vw"
-                      className="aspect-[16/10] w-full object-cover object-top"
+                      className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
                   </WindowFrame>
                   <div className="p-6">
@@ -376,16 +401,16 @@ export default function Home() {
                       ))}
                     </div>
                   </div>
-                </article>
+                </RevealItem>
               ))}
-            </div>
+            </RevealGroup>
           </div>
         </section>
 
         {/* ---------------- Work with me ---------------- */}
         <section aria-label="Work with me" className="py-24 lg:py-28">
           <div className="mx-auto max-w-7xl px-6 sm:px-8">
-            <div className="relative overflow-hidden rounded-[20px] border border-line bg-panel px-6 pt-12 text-on-panel sm:px-12 lg:pt-16">
+            <Reveal className="relative overflow-hidden rounded-[20px] border border-line bg-panel px-6 pt-12 text-on-panel sm:px-12 lg:pt-16">
               <div className="grid items-end gap-8 md:grid-cols-[1.3fr_1fr]">
                 <div className="pb-12 lg:pb-16">
                   <SectionTitle>
@@ -410,33 +435,38 @@ export default function Home() {
                     </a>
                   </div>
                 </div>
-                <Image
-                  src={profile.photoCta}
-                  alt=""
-                  width={672}
-                  height={1422}
-                  sizes="320px"
-                  className="mx-auto hidden h-[420px] w-auto object-contain object-bottom md:block"
-                />
+                <ScrollRise className="hidden md:block">
+                  <Image
+                    src={profile.photoCta}
+                    alt=""
+                    width={672}
+                    height={1422}
+                    sizes="320px"
+                    className="mx-auto h-[420px] w-auto object-contain object-bottom"
+                  />
+                </ScrollRise>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
 
         {/* ---------------- Experience ---------------- */}
-        <section id="experience" className="border-y border-line bg-soft py-24 lg:py-32">
+        <section id="experience" className="border-y border-line bg-soft py-20 lg:py-28">
           <div className="mx-auto max-w-7xl px-6 sm:px-8">
-            <div className="max-w-2xl">
+            <Reveal className="max-w-2xl">
               <Eyebrow>Experience</Eyebrow>
               <SectionTitle>Where I&apos;ve worked and what I delivered</SectionTitle>
-            </div>
+            </Reveal>
 
-            <ol className="relative mt-12 space-y-4 border-l border-line-strong pl-8 sm:pl-12">
+            {/* The rail fills with the accent as you scroll through the timeline */}
+            <div className="relative mt-12 pl-8 sm:pl-12">
+              <TimelineRail />
+            <RevealGroup as="ol" className="space-y-4">
               {experiences.map((e) => (
-                <li key={`${e.company}-${e.period}`} className="relative">
+                <RevealItem as="li" key={`${e.company}-${e.period}`} className="relative">
                   {/* Centered on the timeline rule */}
-                  <span className="absolute top-8 -left-[37px] size-2.5 rounded-full bg-accent sm:-left-[53px]" />
-                  <article className={`${card} p-6 sm:p-8`}>
+                  <span className="absolute top-8 -left-[36.5px] size-2.5 rounded-full bg-accent ring-4 ring-soft sm:-left-[52.5px]" />
+                  <article className={`${card} p-6 transition-colors duration-150 hover:border-line-strong sm:p-8`}>
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div>
                         <h3 className="text-xl font-medium text-ink">{e.position}</h3>
@@ -462,16 +492,17 @@ export default function Home() {
                       ))}
                     </div>
                   </article>
-                </li>
+                </RevealItem>
               ))}
-            </ol>
+            </RevealGroup>
+            </div>
           </div>
         </section>
 
         {/* ---------------- Contact ---------------- */}
-        <section id="contact" className="py-24 lg:py-32">
+        <section id="contact" className="py-20 lg:py-28">
           <div className="mx-auto grid max-w-7xl gap-8 px-6 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-            <div>
+            <Reveal>
               <Eyebrow>Contact</Eyebrow>
               <SectionTitle>Interested in working together? Let&apos;s talk</SectionTitle>
               <p className="mt-6 text-lg leading-relaxed text-body">
@@ -507,10 +538,10 @@ export default function Home() {
                   />
                 </div>
               </div>
-            </div>
-            <div className={`${panel} p-6 shadow-card-lg sm:p-8`}>
+            </Reveal>
+            <Reveal delay={0.1} className={`${panel} p-6 shadow-card-lg sm:p-8`}>
               <ContactForm email={profile.email} />
-            </div>
+            </Reveal>
           </div>
         </section>
       </main>

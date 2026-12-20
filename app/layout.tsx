@@ -59,6 +59,10 @@ export default function RootLayout({
     <html lang="id" className={`${sans.variable} ${mono.variable} antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Without JavaScript, show content that would otherwise animate in */}
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
       </head>
       <body className="min-h-screen font-sans">{children}</body>
     </html>
