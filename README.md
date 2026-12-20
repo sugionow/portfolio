@@ -6,7 +6,7 @@ Live site: [https://sugiono.my.id](https://sugiono.my.id)
 
 ## Overview
 
-This project is a personal portfolio built with Next.js, React, and a custom 3D presentation layer. It highlights Sugiono's background, selected work, tech stack, and contact information in a more interactive format.
+This project is a personal portfolio built with Next.js, React, and Tailwind CSS. It highlights Sugiono's background, selected work, tech stack, experience, and contact information in a clean card-based layout with light and dark mode.
 
 ## Preview
 
@@ -15,7 +15,8 @@ This project is a personal portfolio built with Next.js, React, and a custom 3D 
 The site presents:
 
 - developer profile and role highlights
-- interactive landing section with mobile-specific profile card behavior
+- hero section with profile photo and quick links
+- light / dark mode toggle (remembers the visitor's choice)
 - About Me, experience, and project showcase
 - tech stack section with responsive card layout
 - direct links to GitHub, LinkedIn, email, and resume
@@ -36,10 +37,8 @@ The site presents:
 - React 19
 - TypeScript
 - Tailwind CSS 4
-- GSAP
-- Lenis
-- Three.js
 - Framer Motion
+- Lucide & React Icons
 
 ## Featured Work
 

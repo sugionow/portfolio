@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
+import { Geist } from "next/font/google";
 import "./globals.css";
+
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sugiono.my.id"),
@@ -25,6 +31,7 @@ export const metadata: Metadata = {
     siteName: "Sugiono Portfolio",
     locale: "id_ID",
     type: "website",
+    images: ["/images/sugiono-photo.jpg"],
   },
   twitter: {
     card: "summary_large_image",
@@ -34,23 +41,20 @@ export const metadata: Metadata = {
   },
 };
 
+// Runs before paint so the saved (or system) theme applies without a flash.
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}if(t==='dark')document.documentElement.classList.add('dark')}catch(e){}})()`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="id"
-      className="h-full scroll-smooth antialiased"
-      suppressHydrationWarning
-    >
-      <body
-        className="min-h-full flex flex-col bg-slate-950 text-slate-100"
-        suppressHydrationWarning
-      >
-        {children}
-      </body>
+    <html lang="id" className={`${geist.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="min-h-screen font-sans">{children}</body>
     </html>
   );
 }
