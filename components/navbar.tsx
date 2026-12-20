@@ -26,7 +26,7 @@ export default function Navbar() {
     >
       <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
         <a href="#home" className="flex items-center gap-2.5 text-ink" onClick={() => setOpen(false)}>
-          <span className="grid size-10 place-items-center rounded-xl bg-accent text-sm font-bold text-white">
+          <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-accent to-cyan-400 font-mono text-sm font-bold text-white">
             SG
           </span>
           <span className="text-lg font-bold tracking-tight">Sugiono</span>

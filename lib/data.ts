@@ -1,16 +1,19 @@
 export const profile = {
   name: "Sugiono",
-  title: "Backend Web Developer",
-  photo: "/images/sugiono-photo.jpg",
+  title: "Fullstack Developer",
+  photo: "/images/sugiono-hero.webp",
+  photoAbout: "/images/sugiono-pose-1.webp",
+  photoContact: "/images/sugiono-pose-3.webp",
+  photoCta: "/images/sugiono-pose-4.webp",
   location: "Jakarta, Indonesia",
   email: "soegiono1998@gmail.com",
   github: "https://github.com/sugionow",
   linkedin: "https://linkedin.com/in/sugiono-gio-b92b2617b",
   resume: "/sugiono-cv.docx",
   intro:
-    "Backend-first developer building enterprise systems, internal dashboards, REST APIs, and modern operational workflows with Laravel, PHP, and React.",
+    "I build enterprise web systems end to end: database design and REST APIs with Laravel, through to responsive React dashboards that real operational teams use every day.",
   about: [
-    "I am a backend web developer with 3+ years of experience delivering enterprise applications using Laravel, PHP, React, MySQL, SQL Server, and REST APIs.",
+    "I am a fullstack web developer with 3+ years of experience delivering enterprise applications using Laravel, PHP, React, MySQL, SQL Server, and REST APIs.",
     "My work covers recruitment, budgeting, incentive, claim, return management, sales monitoring, and asset management systems. I enjoy turning business requirements into stable systems that are structured, maintainable, and usable by real operational teams.",
   ],
 };
@@ -27,8 +30,9 @@ export const companies = [
   "Can Creative Semarang",
 ];
 
+// Devicon SVGs (MIT), self-hosted in public/icons.
 const devicon = (path: string) =>
-  `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${path}`;
+  `/icons/${path.split("/")[0]}.svg`;
 
 export const techStack = [
   { name: "Laravel", icon: devicon("laravel/laravel-original.svg"), note: "Backend framework" },
@@ -49,16 +53,25 @@ export const techStack = [
 
 export const services = [
   {
-    title: "Backend Systems",
+    key: "frontend",
+    title: "Frontend Development",
     description:
-      "Designing maintainable Laravel backends, relational database structures, secure APIs, and internal systems that support real operational workflows.",
-    tools: ["Laravel", "PHP", "REST API", "MySQL", "SQL Server", "FilamentPHP", "Laravel Sanctum", "Pusher", "Composer"],
+      "Responsive interfaces, dashboards, forms, and reporting views that make complex business data easy to work with.",
+    tools: ["React", "TypeScript", "JavaScript", "Tailwind CSS", "Bootstrap", "Alpine.js", "Axios"],
   },
   {
-    title: "Full-Stack Delivery",
+    key: "backend",
+    title: "Backend & API",
     description:
-      "Connecting backend logic to responsive user interfaces, dashboards, forms, and reporting views using modern frontend tooling.",
-    tools: ["React", "TypeScript", "JavaScript", "Tailwind CSS", "Bootstrap", "Axios", "Alpine.js", "Git", "Linux"],
+      "Maintainable Laravel backends, secure REST APIs, authentication, real-time events, and integrations between internal systems.",
+    tools: ["Laravel", "PHP", "REST API", "FilamentPHP", "Laravel Sanctum", "Pusher", "Composer"],
+  },
+  {
+    key: "data",
+    title: "Database & Deployment",
+    description:
+      "Relational schema design, reporting queries, and getting applications running reliably on Linux servers.",
+    tools: ["MySQL", "SQL Server", "Git", "Linux", "Nginx", "Vite", "Postman"],
   },
 ];
 
@@ -94,6 +107,14 @@ export const projects = [
     tags: ["Laravel", "SQL Server", "Reporting"],
     description:
       "A sales monitoring dashboard for tracking performance, reviewing operational sales data, and supporting faster reporting decisions.",
+  },
+  {
+    title: "IT Asset Management System",
+    category: "Internal Operations",
+    image: "/images/asset-management.svg",
+    tags: ["Laravel", "Bootstrap", "MySQL", "jQuery"],
+    description:
+      "Asset registration, lifecycle tracking, monitoring, and reporting for internal IT operations at PT Speedlab Indonesia.",
   },
 ];
 
@@ -144,7 +165,7 @@ export const experiences = [
 export const navLinks = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
+  { label: "Services", href: "#services" },
   { label: "Portfolio", href: "#portfolio" },
   { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },

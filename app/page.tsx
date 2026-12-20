@@ -1,5 +1,15 @@
 import Image from "next/image";
-import { ArrowUpRight, Briefcase, Download, Mail, MapPin, Server, Layers } from "lucide-react";
+import {
+  ArrowUpRight,
+  Briefcase,
+  Code2,
+  Database,
+  Download,
+  Mail,
+  MapPin,
+  MonitorSmartphone,
+  Server,
+} from "lucide-react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import Navbar from "@/components/navbar";
 import Reveal from "@/components/reveal";
@@ -21,16 +31,41 @@ const socials = [
   { label: "Email", href: `mailto:${profile.email}`, icon: Mail },
 ];
 
+const serviceIcons = {
+  frontend: MonitorSmartphone,
+  backend: Server,
+  data: Database,
+} as const;
+
+const bandWords = [
+  "Fullstack Developer",
+  "Laravel",
+  "React",
+  "REST API",
+  "TypeScript",
+  "MySQL",
+  "SQL Server",
+  "Enterprise Systems",
+];
+
 const btnPrimary =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-4 font-semibold text-white shadow-card transition hover:-translate-y-0.5 hover:bg-accent-hover";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 font-semibold text-white shadow-card transition hover:-translate-y-0.5 hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 const btnSecondary =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-line bg-card px-7 py-4 font-semibold text-ink shadow-card transition hover:-translate-y-0.5 hover:border-accent hover:text-accent";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-line bg-card px-7 py-3.5 font-semibold text-ink shadow-card transition hover:-translate-y-0.5 hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 function Eyebrow({ children }: { children: string }) {
   return (
-    <p className="mb-4 text-lg font-medium text-accent">
-      <span className="mr-1">/</span> {children}
+    <p className="mb-4 text-lg font-semibold text-accent">
+      / {children}
     </p>
+  );
+}
+
+function SectionTitle({ children }: { children: React.ReactNode }) {
+  return (
+    <h2 className="text-4xl leading-[1.15] font-extrabold tracking-tight text-ink sm:text-5xl">
+      {children}
+    </h2>
   );
 }
 
@@ -53,8 +88,22 @@ function SocialButtons() {
   );
 }
 
+function Tag({ children, solid = false }: { children: string; solid?: boolean }) {
+  return (
+    <span
+      className={`rounded-full px-3.5 py-1.5 text-xs font-semibold ${
+        solid ? "bg-accent text-white" : "bg-accent-soft text-accent"
+      }`}
+    >
+      {children}
+    </span>
+  );
+}
+
 export default function Home() {
+  const [featured, ...otherProjects] = projects;
   const marquee = [...techStack, ...techStack];
+  const band = [...bandWords, ...bandWords];
 
   return (
     <>
@@ -62,73 +111,115 @@ export default function Home() {
 
       <main>
         {/* ---------------- Hero ---------------- */}
-        <section id="home" className="relative overflow-hidden pt-28 pb-16 sm:pt-36 lg:pb-24">
+        <section id="home" className="relative overflow-hidden pt-28 sm:pt-32">
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(var(--line)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(var(--line)_1px,transparent_1px)] [background-size:26px_26px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
           />
-          <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr]">
-            <Reveal>
+
+          <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+            <Reveal className="flex justify-center">
               <span className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-2 text-sm font-medium text-body shadow-card">
                 <span className="relative flex size-2.5">
                   <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60" />
                   <span className="relative inline-flex size-2.5 rounded-full bg-emerald-500" />
                 </span>
-                Available for new projects
+                Hi, I&apos;m Sugiono, available for new projects
               </span>
-              <h1 className="mt-6 text-5xl leading-[1.1] font-bold tracking-tight text-ink sm:text-6xl lg:text-7xl">
-                I&apos;m Sugiono, a <span className="text-accent">Backend Web Developer</span>
-              </h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
-                {profile.intro}
-              </p>
-              <div className="mt-9 flex flex-wrap gap-4">
-                <a href="#contact" className={btnPrimary}>
-                  Get in touch <ArrowUpRight className="size-5" />
-                </a>
-                <a href={profile.resume} download className={btnSecondary}>
-                  Download CV <Download className="size-5" />
-                </a>
-              </div>
             </Reveal>
 
-            <Reveal delay={0.15} className="relative mx-auto w-full max-w-md">
-              <div className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-gradient-to-br from-accent/25 via-accent-soft to-transparent blur-2xl" />
-              <div className="overflow-hidden rounded-[2rem] border border-line bg-card shadow-card-lg">
-                <Image
-                  src={profile.photo}
-                  alt="Portrait of Sugiono"
-                  width={1792}
-                  height={2390}
-                  preload
-                  sizes="(min-width: 1024px) 448px, 90vw"
-                  className="aspect-[4/5] w-full object-cover object-top"
-                />
-              </div>
-              <div className="absolute -left-4 bottom-10 rounded-2xl border border-line bg-card px-5 py-4 shadow-card-lg sm:-left-10">
-                <p className="text-3xl font-bold text-ink">3+</p>
-                <p className="text-sm text-muted">Years of experience</p>
-              </div>
-              <div className="absolute -right-3 top-10 flex items-center gap-3 rounded-2xl border border-line bg-card px-4 py-3 shadow-card-lg sm:-right-8">
-                <span className="grid size-10 place-items-center rounded-xl bg-accent-soft text-accent">
-                  <Server className="size-5" />
-                </span>
-                <div>
-                  <p className="text-sm font-bold text-ink">Laravel · REST API</p>
-                  <p className="text-xs text-muted">Enterprise systems</p>
-                </div>
-              </div>
+            <Reveal delay={0.05}>
+              <h1 className="relative z-0 mt-6 text-center text-[clamp(3.1rem,11vw,9rem)] leading-[0.88] font-extrabold tracking-[-0.045em]">
+                <span className="sr-only">Sugiono, </span>
+                <span className="block text-ink">Fullstack</span>
+                <span className="text-gradient block pb-[0.08em]">Developer</span>
+              </h1>
             </Reveal>
+
+            {/* Photo, centered and overlapping the headline */}
+            <div className="relative z-10 mx-auto -mt-[clamp(1.5rem,6vw,5.5rem)] w-[min(82vw,380px)]">
+              <div
+                aria-hidden
+                className="absolute inset-x-[4%] bottom-0 aspect-square rounded-full bg-gradient-to-b from-accent to-cyan-400 opacity-90 dark:opacity-80"
+              />
+              <div
+                aria-hidden
+                className="absolute inset-x-[-10%] bottom-[-6%] aspect-square rounded-full bg-accent/30 blur-3xl"
+              />
+              <Image
+                src={profile.photo}
+                alt="Sugiono, fullstack developer, in a navy suit with arms crossed"
+                width={1200}
+                height={1600}
+                preload
+                sizes="(min-width: 640px) 380px, 82vw"
+                className="relative w-full [mask-image:linear-gradient(to_bottom,black_82%,transparent)]"
+              />
+
+              {/* Floating chips around the photo */}
+              <span className="absolute top-[38%] -left-4 hidden items-center gap-2 rounded-2xl border border-line bg-card/90 px-3.5 py-2.5 text-sm font-semibold text-ink shadow-card-lg backdrop-blur sm:inline-flex">
+                <MonitorSmartphone className="size-4 text-accent" /> React
+              </span>
+              <span className="absolute top-[55%] -right-6 hidden items-center gap-2 rounded-2xl border border-line bg-card/90 px-3.5 py-2.5 text-sm font-semibold text-ink shadow-card-lg backdrop-blur sm:inline-flex">
+                <Server className="size-4 text-accent" /> Laravel
+              </span>
+              <span className="absolute top-[72%] -left-8 hidden items-center gap-2 rounded-2xl border border-line bg-card/90 px-3.5 py-2.5 text-sm font-semibold text-ink shadow-card-lg backdrop-blur sm:inline-flex">
+                <Database className="size-4 text-accent" /> MySQL
+              </span>
+            </div>
+
+            {/* Side content: below the photo on mobile, flanking it on desktop */}
+            <div className="relative z-20 -mt-10 grid gap-5 pb-14 lg:absolute lg:inset-x-8 lg:bottom-16 lg:mt-0 lg:grid-cols-[minmax(0,300px)_1fr_minmax(0,260px)] lg:items-end lg:pb-0">
+              <Reveal delay={0.15} className="rounded-3xl border border-line bg-card/90 p-6 shadow-card-lg backdrop-blur lg:bg-transparent lg:p-0 lg:shadow-none lg:border-0 lg:backdrop-blur-none">
+                <p className="flex flex-wrap gap-x-2 font-mono text-sm font-medium text-accent">
+                  {["<Frontend />", "<Backend />", "<Database />"].map((t) => (
+                    <span key={t} className="whitespace-nowrap">{t}</span>
+                  ))}
+                </p>
+                <p className="mt-3 text-base leading-relaxed text-body">{profile.intro}</p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <a href="#contact" className={btnPrimary}>
+                    Hire me <ArrowUpRight className="size-5" />
+                  </a>
+                  <a href={profile.resume} download className={btnSecondary}>
+                    CV <Download className="size-5" />
+                  </a>
+                </div>
+              </Reveal>
+              <div className="hidden lg:block" />
+              <Reveal delay={0.25} className="grid grid-cols-2 gap-4 lg:grid-cols-1">
+                {stats.slice(0, 2).map((s) => (
+                  <div key={s.label} className="rounded-3xl border border-line bg-card/90 p-5 shadow-card-lg backdrop-blur">
+                    <p className="text-4xl font-extrabold text-ink">{s.value}</p>
+                    <p className="mt-1 text-sm text-muted">{s.label}</p>
+                  </div>
+                ))}
+              </Reveal>
+            </div>
           </div>
 
-          {/* Quick links row */}
-          <div className="mx-auto mt-20 grid max-w-7xl gap-5 px-5 sm:px-8 md:grid-cols-3">
+          {/* Keyword band */}
+          <div className="relative z-30 overflow-hidden bg-accent py-4 text-white">
+            <ul className="marquee-track-fast flex w-max items-center gap-8 font-mono text-sm font-medium tracking-wider uppercase sm:text-base">
+              {band.map((w, i) => (
+                <li key={`${w}-${i}`} aria-hidden={i >= bandWords.length} className="flex items-center gap-8">
+                  {w}
+                  <Code2 className="size-4 opacity-70" />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* ---------------- Quick links ---------------- */}
+        <section aria-label="Quick links" className="py-16">
+          <div className="mx-auto grid max-w-7xl gap-5 px-5 sm:px-8 md:grid-cols-3">
             {[
-              { title: "About me", text: "Backend developer based in Jakarta, Indonesia.", href: "#about", cta: "Learn more" },
-              { title: "My work", text: "Enterprise platforms for real operational teams.", href: "#portfolio", cta: "Browse portfolio" },
-            ].map((item, i) => (
-              <Reveal key={item.title} delay={i * 0.08}>
-                <div className="flex h-full flex-col justify-between gap-5 rounded-3xl border border-line bg-card p-7 shadow-card">
+              { title: "About me", text: "Fullstack developer based in Jakarta, Indonesia.", href: "#about", cta: "Learn more" },
+              { title: "My work", text: "Enterprise platforms used by real operational teams.", href: "#portfolio", cta: "Browse portfolio" },
+            ].map((item) => (
+              <div key={item.title}>
+                <div className="flex h-full flex-col justify-between gap-5 rounded-3xl border border-line bg-card p-7 shadow-card transition hover:-translate-y-1 hover:shadow-card-lg">
                   <div>
                     <h2 className="text-xl font-bold text-ink">{item.title}</h2>
                     <p className="mt-2 text-muted">{item.text}</p>
@@ -137,144 +228,187 @@ export default function Home() {
                     {item.cta} <ArrowUpRight className="size-4" />
                   </a>
                 </div>
-              </Reveal>
+              </div>
             ))}
-            <Reveal delay={0.16}>
-              <div className="flex h-full flex-col justify-between gap-5 rounded-3xl border border-line bg-card p-7 shadow-card">
+            <div>
+              <div className="flex h-full flex-col justify-between gap-5 rounded-3xl border border-line bg-card p-7 shadow-card transition hover:-translate-y-1 hover:shadow-card-lg">
                 <div>
                   <h2 className="text-xl font-bold text-ink">Follow me</h2>
                   <p className="mt-2 text-muted">Code, career updates, and contact.</p>
                 </div>
                 <SocialButtons />
               </div>
-            </Reveal>
+            </div>
           </div>
         </section>
 
         {/* ---------------- About ---------------- */}
         <section id="about" className="bg-soft py-24 lg:py-32">
-          <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:items-center">
-            <Reveal>
+          <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+            <div className="relative mx-auto w-full max-w-md">
+              <div className="relative overflow-hidden rounded-[2rem] bg-accent pt-10">
+                <div
+                  aria-hidden
+                  className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.12)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.12)_1px,transparent_1px)] [background-size:32px_32px]"
+                />
+                <Image
+                  src={profile.photoAbout}
+                  alt="Sugiono smiling, hands in pockets"
+                  width={672}
+                  height={1422}
+                  sizes="(min-width: 1024px) 448px, 90vw"
+                  className="relative mx-auto h-[520px] w-auto object-contain object-bottom"
+                />
+              </div>
+              <div className="absolute -right-3 bottom-8 rounded-2xl border border-line bg-card px-5 py-4 shadow-card-lg sm:-right-8">
+                <p className="text-sm text-muted">Based in</p>
+                <p className="mt-1 flex items-center gap-1.5 font-bold text-ink">
+                  <MapPin className="size-4 text-accent" /> Jakarta, ID
+                </p>
+              </div>
+            </div>
+
+            <div>
               <Eyebrow>About me</Eyebrow>
-              <h2 className="text-4xl leading-tight font-bold tracking-tight text-ink sm:text-5xl">
-                I&apos;ve been building web systems since 2020
-              </h2>
+              <SectionTitle>
+                One developer for the whole stack, since 2020
+              </SectionTitle>
               {profile.about.map((p) => (
                 <p key={p.slice(0, 20)} className="mt-6 text-lg leading-relaxed text-muted">
                   {p}
                 </p>
               ))}
-              <div className="mt-9 flex flex-wrap items-center gap-5 text-muted">
-                <span className="inline-flex items-center gap-2">
-                  <MapPin className="size-5 text-accent" /> {profile.location}
-                </span>
-                <a href={`mailto:${profile.email}`} className="inline-flex items-center gap-2 hover:text-accent">
-                  <Mail className="size-5 text-accent" /> {profile.email}
-                </a>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.1}>
-              <div className="grid gap-5 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+              <div className="mt-9 grid grid-cols-3 gap-4">
                 {stats.map((s) => (
-                  <div key={s.label} className="rounded-3xl border border-line bg-card p-7 shadow-card">
-                    <p className="text-5xl font-bold text-ink">{s.value}</p>
-                    <p className="mt-3 text-muted">{s.label}</p>
+                  <div key={s.label} className="rounded-3xl border border-line bg-card p-5 shadow-card">
+                    <p className="text-3xl font-extrabold text-ink sm:text-4xl">{s.value}</p>
+                    <p className="mt-2 text-sm text-muted">{s.label}</p>
                   </div>
                 ))}
               </div>
-              <div className="mt-5 rounded-3xl border border-line bg-card p-7 shadow-card">
-                <p className="text-sm font-semibold tracking-wider text-muted uppercase">Previously worked at</p>
-                <ul className="mt-5 flex flex-wrap gap-3">
-                  {companies.map((c) => (
-                    <li
-                      key={c}
-                      className="inline-flex items-center gap-2 rounded-full bg-accent-soft px-4 py-2 text-sm font-semibold text-accent"
-                    >
-                      <Briefcase className="size-4" /> {c}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
+              <p className="mt-9 font-semibold text-ink">Previously worked at</p>
+              <ul className="mt-4 flex flex-wrap gap-3">
+                {companies.map((c) => (
+                  <li
+                    key={c}
+                    className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-2 text-sm font-semibold text-ink"
+                  >
+                    <Briefcase className="size-4 text-accent" /> {c}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
-        {/* ---------------- Skills ---------------- */}
-        <section id="skills" className="py-24 lg:py-32">
+        {/* ---------------- Services / skills ---------------- */}
+        <section id="services" className="py-24 lg:py-32">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <Reveal className="max-w-2xl">
-              <Eyebrow>My skills</Eyebrow>
-              <h2 className="text-4xl leading-tight font-bold tracking-tight text-ink sm:text-5xl">
-                My extensive list of skills
-              </h2>
-            </Reveal>
+            <div className="mx-auto max-w-3xl text-center">
+              <Eyebrow>What I do</Eyebrow>
+              <SectionTitle>
+                Fullstack, from the database to the interface
+              </SectionTitle>
+              <p className="mt-5 text-lg text-muted">
+                I take a feature from requirement to production across every layer, so nothing gets lost between teams.
+              </p>
+            </div>
+
+            <div className="relative mt-16 grid gap-6 lg:grid-cols-3">
+              {services.map((s) => {
+                const Icon = serviceIcons[s.key as keyof typeof serviceIcons];
+                return (
+                  <div key={s.title}>
+                    <article className="relative h-full rounded-3xl border border-line bg-card p-8 shadow-card transition hover:-translate-y-1 hover:border-accent hover:shadow-card-lg">
+                      <span className="grid size-14 place-items-center rounded-2xl bg-accent text-white shadow-card">
+                        <Icon className="size-6" />
+                      </span>
+                      <h3 className="mt-6 text-2xl font-bold text-ink">{s.title}</h3>
+                      <p className="mt-3 leading-relaxed text-muted">{s.description}</p>
+                      <ul className="mt-6 flex flex-wrap gap-2">
+                        {s.tools.map((tool) => (
+                          <li key={tool} className="rounded-full border border-line px-3 py-1.5 font-mono text-xs font-medium text-body">
+                            {tool}
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
-          <div className="marquee relative mt-14 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-            <ul className="marquee-track flex w-max gap-5 py-3">
-              {marquee.map((t, i) => (
-                <li
-                  key={`${t.name}-${i}`}
-                  aria-hidden={i >= techStack.length}
-                  className="flex w-64 shrink-0 items-center gap-4 rounded-3xl border border-line bg-card p-5 shadow-card"
-                >
-                  <span className="grid size-14 shrink-0 place-items-center rounded-full bg-soft">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={t.icon} alt="" width={30} height={30} loading="lazy" className="size-[30px]" />
-                  </span>
-                  <span>
-                    <span className="block text-lg font-bold text-ink">{t.name}</span>
-                    <span className="block text-sm text-muted">{t.note}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="mx-auto mt-14 grid max-w-7xl gap-6 px-5 sm:px-8 md:grid-cols-2">
-            {services.map((s, i) => {
-              const Icon = i === 0 ? Server : Layers;
-              return (
-                <Reveal key={s.title} delay={i * 0.1}>
-                  <article className="h-full rounded-3xl border border-line bg-card p-8 shadow-card transition hover:-translate-y-1 hover:shadow-card-lg">
-                    <span className="grid size-14 place-items-center rounded-2xl bg-accent text-white">
-                      <Icon className="size-6" />
+          <div id="skills" className="mt-20">
+            <p className="text-center text-lg font-semibold text-ink">
+              Tools I use every day
+            </p>
+            <div className="marquee relative mt-8 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+              <ul className="marquee-track flex w-max gap-5 py-3">
+                {marquee.map((t, i) => (
+                  <li
+                    key={`${t.name}-${i}`}
+                    aria-hidden={i >= techStack.length}
+                    className="flex w-60 shrink-0 items-center gap-4 rounded-3xl border border-line bg-card p-4 shadow-card"
+                  >
+                    <span className="grid size-12 shrink-0 place-items-center rounded-full bg-soft">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={t.icon} alt="" width={26} height={26} className="size-[26px]" />
                     </span>
-                    <h3 className="mt-6 text-2xl font-bold text-ink">{s.title}</h3>
-                    <p className="mt-3 leading-relaxed text-muted">{s.description}</p>
-                    <ul className="mt-6 flex flex-wrap gap-2">
-                      {s.tools.map((tool) => (
-                        <li key={tool} className="rounded-full border border-line px-3.5 py-1.5 text-sm font-medium text-body">
-                          {tool}
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                </Reveal>
-              );
-            })}
+                    <span>
+                      <span className="block font-bold text-ink">{t.name}</span>
+                      <span className="block text-sm text-muted">{t.note}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
         {/* ---------------- Portfolio ---------------- */}
         <section id="portfolio" className="bg-soft py-24 lg:py-32">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div className="max-w-2xl">
                 <Eyebrow>My portfolio</Eyebrow>
-                <h2 className="text-4xl leading-tight font-bold tracking-tight text-ink sm:text-5xl">
-                  Take a look at the latest projects I&apos;ve done
-                </h2>
+                <SectionTitle>Take a look at the latest projects I&apos;ve done</SectionTitle>
               </div>
               <a href={profile.github} target="_blank" rel="noreferrer" className={`${btnSecondary} shrink-0`}>
                 <FaGithub className="size-5" /> View GitHub
               </a>
-            </Reveal>
+            </div>
 
-            <div className="mt-14 grid gap-8 md:grid-cols-2">
-              {projects.map((p, i) => (
-                <Reveal key={p.title} delay={(i % 2) * 0.1}>
+            {/* Featured project */}
+            <div className="mt-14">
+              <article className="group grid overflow-hidden rounded-3xl border border-line bg-card shadow-card transition hover:shadow-card-lg lg:grid-cols-[1.25fr_1fr]">
+                <div className="overflow-hidden border-b border-line bg-soft lg:border-r lg:border-b-0">
+                  <Image
+                    src={featured.image}
+                    alt={`${featured.title} preview`}
+                    width={1200}
+                    height={750}
+                    sizes="(min-width: 1024px) 700px, 100vw"
+                    className="aspect-[16/10] h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="flex flex-col justify-center p-8 sm:p-10">
+                  <p className="font-semibold text-accent">Featured project</p>
+                  <h3 className="mt-3 text-3xl font-extrabold text-ink">{featured.title}</h3>
+                  <p className="mt-4 text-lg leading-relaxed text-muted">{featured.description}</p>
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    <Tag solid>{featured.category}</Tag>
+                    {featured.tags.map((t) => (
+                      <Tag key={t}>{t}</Tag>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div className="mt-8 grid gap-8 md:grid-cols-2">
+              {otherProjects.map((p) => (
+                <div key={p.title}>
                   <article className="group h-full overflow-hidden rounded-3xl border border-line bg-card shadow-card transition hover:-translate-y-1 hover:shadow-card-lg">
                     <div className="overflow-hidden border-b border-line bg-soft">
                       <Image
@@ -288,48 +422,90 @@ export default function Home() {
                     </div>
                     <div className="p-7 sm:p-8">
                       <div className="flex flex-wrap gap-2">
-                        <span className="rounded-full bg-accent px-3.5 py-1.5 text-xs font-semibold text-white">
-                          {p.category}
-                        </span>
+                        <Tag solid>{p.category}</Tag>
                         {p.tags.map((t) => (
-                          <span key={t} className="rounded-full bg-accent-soft px-3.5 py-1.5 text-xs font-semibold text-accent">
-                            {t}
-                          </span>
+                          <Tag key={t}>{t}</Tag>
                         ))}
                       </div>
                       <h3 className="mt-5 text-2xl font-bold text-ink">{p.title}</h3>
                       <p className="mt-3 leading-relaxed text-muted">{p.description}</p>
                     </div>
                   </article>
-                </Reveal>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ---------------- Experience ---------------- */}
-        <section id="experience" className="py-24 lg:py-32">
+        {/* ---------------- CTA band ---------------- */}
+        <section aria-label="Work with me" className="py-24 lg:py-28">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <Reveal className="max-w-2xl">
+            <div>
+              <div className="relative overflow-hidden rounded-[2rem] bg-accent px-8 pt-12 text-white sm:px-14 md:pb-0 lg:pt-16">
+                <div
+                  aria-hidden
+                  className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.1)_1px,transparent_1px)] [background-size:36px_36px]"
+                />
+                <div className="relative grid items-end gap-8 md:grid-cols-[1.3fr_1fr]">
+                  <div className="pb-12 lg:pb-16">
+                    <p className="text-lg font-semibold opacity-90">/ Let&apos;s work together</p>
+                    <h2 className="mt-4 text-4xl leading-tight font-extrabold tracking-tight sm:text-5xl">
+                      Need one developer who can ship the whole feature?
+                    </h2>
+                    <p className="mt-5 max-w-xl text-lg opacity-90">
+                      From database tables to the button your users click, I can build it, connect it, and keep it running.
+                    </p>
+                    <div className="mt-8 flex flex-wrap gap-3">
+                      <a
+                        href="#contact"
+                        className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-7 py-3.5 font-semibold text-[#075fe4] transition hover:-translate-y-0.5"
+                      >
+                        Start a project <ArrowUpRight className="size-5" />
+                      </a>
+                      <a
+                        href={profile.resume}
+                        download
+                        className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/40 px-7 py-3.5 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white/10"
+                      >
+                        Download CV <Download className="size-5" />
+                      </a>
+                    </div>
+                  </div>
+                  <Image
+                    src={profile.photoCta}
+                    alt=""
+                    width={672}
+                    height={1422}
+                    sizes="320px"
+                    className="mx-auto hidden h-[420px] w-auto object-contain object-bottom md:block"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------------- Experience ---------------- */}
+        <section id="experience" className="bg-soft py-24 lg:py-32">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <div className="max-w-2xl">
               <Eyebrow>Experience</Eyebrow>
-              <h2 className="text-4xl leading-tight font-bold tracking-tight text-ink sm:text-5xl">
-                Where I&apos;ve worked and what I delivered
-              </h2>
-            </Reveal>
+              <SectionTitle>Where I&apos;ve worked and what I delivered</SectionTitle>
+            </div>
 
             <ol className="relative mt-14 space-y-8 border-l-2 border-line pl-8 sm:pl-12">
-              {experiences.map((e, i) => (
+              {experiences.map((e) => (
                 <li key={`${e.company}-${e.period}`} className="relative">
-                  <span className="absolute top-8 -left-[41px] size-4 rounded-full border-4 border-bg bg-accent ring-2 ring-accent sm:-left-[57px]" />
-                  <Reveal delay={i * 0.05}>
+                  <span className="absolute top-8 -left-[41px] size-4 rounded-full border-4 border-soft bg-accent ring-2 ring-accent sm:-left-[57px]" />
+                  <div>
                     <article className="rounded-3xl border border-line bg-card p-7 shadow-card sm:p-9">
                       <div className="flex flex-wrap items-start justify-between gap-4">
                         <div>
                           <h3 className="text-2xl font-bold text-ink">{e.position}</h3>
                           <p className="mt-1 font-semibold text-accent">{e.company}</p>
                         </div>
-                        <div className="text-right">
-                          <span className="rounded-full bg-accent-soft px-4 py-1.5 text-sm font-semibold text-accent">
+                        <div className="sm:text-right">
+                          <span className="rounded-full bg-accent-soft px-4 py-1.5 font-mono text-sm font-medium text-accent">
                             {e.period}
                           </span>
                           <p className="mt-2 text-sm text-muted">{e.location}</p>
@@ -346,13 +522,13 @@ export default function Home() {
                       </ul>
                       <ul className="mt-6 flex flex-wrap gap-2">
                         {e.tech.map((t) => (
-                          <li key={t} className="rounded-full border border-line px-3.5 py-1.5 text-sm font-medium text-body">
+                          <li key={t} className="rounded-full border border-line px-3 py-1.5 font-mono text-xs font-medium text-body">
                             {t}
                           </li>
                         ))}
                       </ul>
                     </article>
-                  </Reveal>
+                  </div>
                 </li>
               ))}
             </ol>
@@ -360,75 +536,85 @@ export default function Home() {
         </section>
 
         {/* ---------------- Contact ---------------- */}
-        <section id="contact" className="bg-soft py-24 lg:py-32">
-          <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr]">
-            <Reveal>
+        <section id="contact" className="py-24 lg:py-32">
+          <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
+            <div>
               <Eyebrow>Contact</Eyebrow>
-              <h2 className="text-4xl leading-tight font-bold tracking-tight text-ink sm:text-5xl">
-                Interested in working together?{" "}
-                <span className="text-accent">Let&apos;s talk</span>
-              </h2>
+              <SectionTitle>
+                Interested in working together? Let&apos;s talk
+              </SectionTitle>
               <p className="mt-6 text-lg leading-relaxed text-muted">
                 Have a system to build, an API to integrate, or a workflow to digitize? Send me a message and I&apos;ll get back to you soon.
               </p>
-              <div className="mt-9 space-y-4">
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="flex items-center gap-4 rounded-2xl border border-line bg-card p-5 shadow-card transition hover:border-accent"
-                >
-                  <span className="grid size-12 place-items-center rounded-xl bg-accent-soft text-accent">
-                    <Mail className="size-5" />
-                  </span>
-                  <span>
-                    <span className="block text-sm text-muted">Email me</span>
-                    <span className="block font-semibold text-ink">{profile.email}</span>
-                  </span>
-                </a>
-                <div className="flex items-center gap-4 rounded-2xl border border-line bg-card p-5 shadow-card">
-                  <span className="grid size-12 place-items-center rounded-xl bg-accent-soft text-accent">
-                    <MapPin className="size-5" />
-                  </span>
-                  <span>
-                    <span className="block text-sm text-muted">Location</span>
-                    <span className="block font-semibold text-ink">{profile.location}</span>
-                  </span>
+
+              <div className="relative mt-10 overflow-hidden rounded-[2rem] border border-line bg-soft">
+                <div className="grid grid-cols-[1fr_auto] items-end">
+                  <div className="space-y-4 p-6 sm:p-8">
+                    <a href={`mailto:${profile.email}`} className="group block">
+                      <span className="flex items-center gap-2 text-sm text-muted">
+                        <Mail className="size-4 text-accent" /> Email me
+                      </span>
+                      <span className="mt-1 block font-semibold break-all text-ink group-hover:text-accent">
+                        {profile.email}
+                      </span>
+                    </a>
+                    <div>
+                      <span className="flex items-center gap-2 text-sm text-muted">
+                        <MapPin className="size-4 text-accent" /> Location
+                      </span>
+                      <span className="mt-1 block font-semibold text-ink">{profile.location}</span>
+                    </div>
+                    <div className="pt-2">
+                      <SocialButtons />
+                    </div>
+                  </div>
+                  <Image
+                    src={profile.photoContact}
+                    alt=""
+                    width={672}
+                    height={1422}
+                    sizes="160px"
+                    className="h-64 w-auto object-contain object-bottom sm:h-72"
+                  />
                 </div>
               </div>
-            </Reveal>
-            <Reveal delay={0.1}>
+            </div>
+            <div>
               <div className="rounded-3xl border border-line bg-card p-7 shadow-card-lg sm:p-10">
                 <ContactForm email={profile.email} />
               </div>
-            </Reveal>
+            </div>
           </div>
         </section>
       </main>
 
       {/* ---------------- Footer ---------------- */}
-      <footer className="border-t border-line bg-bg">
+      <footer className="border-t border-line bg-soft">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1.2fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-4">
-              <Image
-                src={profile.photo}
-                alt=""
-                width={64}
-                height={64}
-                className="size-16 rounded-full object-cover object-top"
-              />
+              <span className="size-16 overflow-hidden rounded-full bg-gradient-to-b from-accent to-cyan-400">
+                <Image
+                  src={profile.photo}
+                  alt=""
+                  width={128}
+                  height={170}
+                  className="mt-1 w-full scale-[1.9] object-cover object-top [transform-origin:50%_8%]"
+                />
+              </span>
               <div>
                 <p className="text-xl font-bold text-ink">{profile.name}</p>
                 <p className="text-muted">{profile.title}</p>
               </div>
             </div>
             <p className="mt-6 max-w-sm text-muted">
-              Building stable, maintainable systems for real operational teams.
+              Building stable, maintainable systems, from the database to the interface.
             </p>
             <a href="#contact" className={`${btnPrimary} mt-6`}>
               Get in touch
             </a>
           </div>
-          <div>
+          <nav aria-label="Footer">
             <p className="font-bold text-ink">Pages</p>
             <ul className="mt-5 grid grid-cols-2 gap-3">
               {navLinks.map((l) => (
@@ -439,11 +625,11 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
           <div>
             <p className="font-bold text-ink">Contact</p>
             <p className="mt-5 text-sm text-muted">Email me:</p>
-            <a href={`mailto:${profile.email}`} className="font-semibold text-ink hover:text-accent">
+            <a href={`mailto:${profile.email}`} className="font-semibold break-all text-ink hover:text-accent">
               {profile.email}
             </a>
             <div className="mt-6">
@@ -452,8 +638,8 @@ export default function Home() {
           </div>
         </div>
         <div className="border-t border-line">
-          <p className="mx-auto max-w-7xl px-5 py-6 text-center text-sm text-muted sm:px-8">
-            © {new Date().getFullYear()} Sugiono. All rights reserved.
+          <p className="mx-auto max-w-7xl px-5 py-6 text-center font-mono text-xs text-muted sm:px-8">
+            © {new Date().getFullYear()} Sugiono, Fullstack Developer
           </p>
         </div>
       </footer>

@@ -1,43 +1,49 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const geist = Geist({
+const sans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-geist",
+  variable: "--font-jakarta",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sugiono.my.id"),
   title: {
-    default: "Sugiono | Backend Web Developer",
+    default: "Sugiono | Fullstack Developer",
     template: "%s | Sugiono",
   },
   description:
-    "Portfolio Sugiono, Backend Web Developer, Laravel Developer, dan Fullstack Developer dari Jakarta, Indonesia.",
+    "Portfolio Sugiono, Fullstack Developer (Laravel & React) dari Jakarta, Indonesia.",
   keywords: [
     "Sugiono",
+    "Fullstack Developer",
     "Backend Web Developer",
     "Laravel Developer",
-    "Fullstack Developer",
+    "React Developer",
     "Jakarta Developer",
     "Portfolio Sugiono",
   ],
   openGraph: {
-    title: "Sugiono | Backend Web Developer",
+    title: "Sugiono | Fullstack Developer",
     description:
-      "Backend-first portfolio for Sugiono featuring Laravel, fullstack delivery, and enterprise web systems.",
+      "Fullstack developer portfolio: Laravel backends, React interfaces, and enterprise web systems.",
     url: "https://sugiono.my.id",
     siteName: "Sugiono Portfolio",
     locale: "id_ID",
     type: "website",
-    images: ["/images/sugiono-photo.jpg"],
+    images: ["/images/sugiono-hero.webp"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sugiono | Backend Web Developer",
+    title: "Sugiono | Fullstack Developer",
     description:
-      "Backend-first portfolio for Sugiono featuring Laravel, fullstack delivery, and enterprise web systems.",
+      "Fullstack developer portfolio: Laravel backends, React interfaces, and enterprise web systems.",
   },
 };
 
@@ -50,7 +56,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${geist.variable} antialiased`} suppressHydrationWarning>
+    <html lang="id" className={`${sans.variable} ${mono.variable} antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

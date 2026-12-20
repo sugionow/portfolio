@@ -47,7 +47,8 @@
   --color-accent-soft: var(--accent-soft);
   --shadow-card: var(--shadow);
   --shadow-card-lg: var(--shadow-lg);
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
 html {
@@ -79,6 +80,22 @@ body {
   animation: marquee 40s linear infinite;
 }
 
+.marquee-track-fast {
+  animation: marquee 28s linear infinite;
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--accent) 0%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--line);
+}
+
 .marquee:hover .marquee-track {
   animation-play-state: paused;
 }
@@ -87,7 +104,21 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .marquee-track {
+  .marquee-track,
+  .marquee-track-fast {
     animation: none;
   }
+}
+
+button,
+[role="button"],
+summary,
+label[for] {
+  cursor: pointer;
+}
+
+:where(a, button, input, textarea, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 8px;
 }
