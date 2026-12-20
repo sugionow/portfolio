@@ -472,14 +472,16 @@ export default function Home() {
                       </a>
                     </div>
                   </div>
-                  <Image
-                    src={profile.photoCta}
-                    alt=""
-                    width={672}
-                    height={1422}
-                    sizes="320px"
-                    className="mx-auto hidden h-[420px] w-auto object-contain object-bottom md:block"
-                  />
+                  <div className="relative hidden h-[440px] overflow-hidden md:block">
+                    <Image
+                      src={profile.photoCta}
+                      alt=""
+                      width={672}
+                      height={1422}
+                      sizes="320px"
+                      className="absolute top-0 left-1/2 h-auto w-full max-w-[310px] -translate-x-1/2"
+                    />
+                  </div>
                 </div>
               </div>
             </div>

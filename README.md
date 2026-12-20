@@ -8,16 +8,22 @@ Live site: [https://sugiono.my.id](https://sugiono.my.id)
 
 | Light | Dark |
 | --- | --- |
-| ![Sugiono Portfolio, light mode](public/preview.png) | ![Sugiono Portfolio, dark mode](public/preview-dark.png) |
+| ![Hero, light mode](public/preview.png) | ![Hero, dark mode](public/preview-dark.png) |
+| ![About section, light mode](public/preview-about.png) | ![About section, dark mode](public/preview-about-dark.png) |
 
 ## Design
 
 The layout follows the Developer X template as its reference, re-colored to Sugiono's brand guideline.
 
 - **Hero**: a centered "Fullstack Developer" headline with the portrait in the middle on a navy-to-slate circle, floating React / Laravel / MySQL chips, a short intro with Hire me and CV buttons, stat cards, and a running keyword band
+- **About**: a half-body portrait on a neutral card with a fine grid, a "Based in Jakarta" tag, the bio, stat cards and previous companies
 - **Sections**: Quick links, About, Services (frontend, backend, data) with a tools marquee, Portfolio (one featured project plus four cards), a call-to-action band, the Experience timeline, Contact, and Footer
 - **Light / dark mode**: follows the system setting on the first visit and remembers the visitor's choice
-- **Motion**: gentle fade-in on scroll, with marquees that stop when `prefers-reduced-motion` is set
+- **Motion** (Framer Motion, in `components/animated-text.tsx` and `components/reveal.tsx`):
+  - "Fullstack" flips in letter by letter in 3D, and "Developer" rises out of a mask with a 3D tilt
+  - Stat numbers (3+, 7+, 3) count up from 0 when they scroll into view
+  - Section headings rise in word by word, and content blocks fade in on scroll
+  - Every animation and marquee turns off when `prefers-reduced-motion` is set, so text and numbers show immediately
 - **Typography**: Plus Jakarta Sans for the interface and JetBrains Mono for code-style labels
 
 ### Brand
@@ -89,6 +95,7 @@ components/
   theme-toggle.tsx    light/dark switch
   contact-form.tsx    contact form (opens the mail app)
   reveal.tsx          scroll fade-in wrapper
+  animated-text.tsx   3D headline letters, heading word reveal, stat counters
 lib/
   data.ts             site content
 public/
