@@ -41,3 +41,6 @@ reference-portfolio
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local Claude Code skills (not part of the site)
+.claude/skills/

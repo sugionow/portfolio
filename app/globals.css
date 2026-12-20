@@ -2,35 +2,52 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Palette from the brand sheet: ink #151413, navy #2A4365, slate #64748B,
+ * ground #F5F2EB. Light uses the ground as the page; dark is the same warm
+ * ramp at night. Navy is the one accent.
+ */
 :root {
-  --bg: #ffffff;
-  --soft: #f0f2f4;
-  --card: #ffffff;
-  --line: #e4e7ec;
-  --ink: #1b1f24;
-  --body: #2d343f;
-  --muted: #5d6c83;
-  --accent: #075fe4;
-  --accent-hover: #2e81ff;
-  --accent-soft: #eaf4ff;
-  --shadow: 0 2px 12px rgba(20, 20, 43, 0.06);
-  --shadow-lg: 0 14px 40px rgba(25, 33, 61, 0.1);
+  --bg: #f5f2eb;
+  --soft: #efeae0;
+  --card: #fdfbf7;
+  --line: rgba(21, 20, 19, 0.09);
+  --line-strong: rgba(21, 20, 19, 0.16);
+  --ink: #151413;
+  --body: #4a4640;
+  --muted: #5b6577;
+  --accent: #2a4365;
+  --accent-soft: rgba(42, 67, 101, 0.08);
+  --primary: #2a4365;
+  --primary-hover: #1f3350;
+  --on-primary: #ffffff;
+  --panel: #151413;
+  --on-panel: #f5f2eb;
+  --on-panel-muted: #b9b2a6;
+  --shadow: 0 1px 2px rgba(21, 20, 19, 0.05);
+  --shadow-lg: 0 8px 24px rgba(21, 20, 19, 0.06);
   color-scheme: light;
 }
 
 .dark {
-  --bg: #0b0e13;
-  --soft: #11151c;
-  --card: #161b23;
-  --line: #262d38;
-  --ink: #f0f2f4;
-  --body: #c3cad5;
-  --muted: #8895aa;
-  --accent: #2e81ff;
-  --accent-hover: #5c9dff;
-  --accent-soft: rgba(46, 129, 255, 0.14);
-  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 14px 40px rgba(0, 0, 0, 0.45);
+  --bg: #161513;
+  --soft: #12110f;
+  --card: #1c1a18;
+  --line: rgba(239, 233, 222, 0.08);
+  --line-strong: rgba(239, 233, 222, 0.16);
+  --ink: #efe9de;
+  --body: #c4bdb1;
+  --muted: #9a9488;
+  --accent: #9db2d3;
+  --accent-soft: rgba(157, 178, 211, 0.1);
+  --primary: #efe9de;
+  --primary-hover: #ffffff;
+  --on-primary: #161513;
+  --panel: #1f1d1a;
+  --on-panel: #efe9de;
+  --on-panel-muted: #a49d91;
+  --shadow: none;
+  --shadow-lg: none;
   color-scheme: dark;
 }
 
@@ -39,75 +56,48 @@
   --color-soft: var(--soft);
   --color-card: var(--card);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-ink: var(--ink);
   --color-body: var(--body);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-panel: var(--panel);
+  --color-on-panel: var(--on-panel);
+  --color-on-panel-muted: var(--on-panel-muted);
+  --color-navy: #2a4365;
+  --color-slate: #64748b;
   --shadow-card: var(--shadow);
   --shadow-card-lg: var(--shadow-lg);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 80px;
 }
 
 body {
   background: var(--bg);
   color: var(--body);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.18s var(--ease-out),
+    color 0.18s var(--ease-out);
 }
 
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--bg);
 }
 
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.marquee-track {
-  animation: marquee 40s linear infinite;
-}
-
-.marquee-track-fast {
-  animation: marquee 28s linear infinite;
-}
-
-.text-gradient {
-  background: linear-gradient(100deg, var(--accent) 0%, #22d3ee 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--line);
-}
-
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .marquee-track,
-  .marquee-track-fast {
-    animation: none;
-  }
+/* One icon stroke across the site (lucide) */
+svg.lucide {
+  stroke-width: 1.5;
 }
 
 button,
@@ -121,4 +111,10 @@ label[for] {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { navLinks } from "@/lib/data";
+import LogoMark from "./logo-mark";
 import ThemeToggle from "./theme-toggle";
 
 export default function Navbar() {
@@ -18,18 +19,19 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled || open
-          ? "border-b border-line bg-bg/85 backdrop-blur-md"
-          : "border-b border-transparent"
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-150 ${
+        scrolled || open ? "border-line bg-bg" : "border-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <a href="#home" className="flex items-center gap-2.5 text-ink" onClick={() => setOpen(false)}>
-          <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-accent to-cyan-400 font-mono text-sm font-bold text-white">
-            SG
-          </span>
-          <span className="text-lg font-bold tracking-tight">Sugiono</span>
+      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 sm:px-8">
+        <a
+          href="#home"
+          aria-label="Sugiono, back to top"
+          className="flex items-center gap-2.5 text-ink"
+          onClick={() => setOpen(false)}
+        >
+          <LogoMark className="size-8" />
+          <span className="text-[17px] font-semibold tracking-tight">Sugiono</span>
         </a>
 
         <ul className="hidden items-center gap-8 lg:flex">
@@ -37,7 +39,7 @@ export default function Navbar() {
             <li key={link.href}>
               <a
                 href={link.href}
-                className="text-[15px] font-medium text-body transition hover:text-accent"
+                className="text-[15px] font-medium text-body transition-colors duration-150 hover:text-ink"
               >
                 {link.label}
               </a>
@@ -45,34 +47,34 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <ThemeToggle />
           <a
             href="#contact"
-            className="hidden rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white shadow-card transition hover:-translate-y-0.5 hover:bg-accent-hover sm:inline-block"
+            className="hidden h-10 items-center rounded-[10px] bg-primary px-4 text-sm font-medium text-on-primary transition-colors duration-150 hover:bg-primary-hover sm:inline-flex"
           >
-            Hire me
+            Get in touch
           </a>
           <button
             type="button"
-            className="grid size-11 place-items-center rounded-full border border-line bg-card text-ink lg:hidden"
+            className="grid size-10 place-items-center rounded-[10px] border border-line bg-card text-ink lg:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
           >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            {open ? <X className="size-[18px]" /> : <Menu className="size-[18px]" />}
           </button>
         </div>
       </nav>
 
       {open && (
-        <ul className="mx-auto flex max-w-7xl flex-col gap-1 px-5 pb-6 sm:px-8 lg:hidden">
+        <ul className="mx-auto flex max-w-7xl flex-col gap-1 px-6 pb-6 sm:px-8 lg:hidden">
           {navLinks.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-xl px-4 py-3 text-base font-medium text-ink transition hover:bg-soft hover:text-accent"
+                className="block rounded-[10px] px-4 py-3 text-base font-medium text-ink transition-colors duration-150 hover:bg-soft"
               >
                 {link.label}
               </a>
