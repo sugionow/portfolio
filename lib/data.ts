@@ -124,6 +124,15 @@ export const projects: Project[] = [
     url: "https://nerman.id/",
   },
   {
+    title: "SAP Integration Hub",
+    ownership: "solo",
+    category: "Integration Monitoring",
+    image: "/sap-hub-preview.png",
+    tags: ["REST API", "SAP", "Monitoring"],
+    description:
+      "A REST API layer over SAP functions for work orders and shipping preparations, with a dashboard that logs every request by client, endpoint, SAP function and HTTP status, plus CSV export.",
+  },
+  {
     title: "E-Retur Management System",
     ownership: "solo",
     category: "Return Workflow Platform",
@@ -141,6 +150,7 @@ export const projects: Project[] = [
     tags: ["Laravel", "PHP", "MySQL"],
     description:
       "A promo claim portal for distributors with document requirements, validation flow, and claim checking process.",
+    url: "https://promo.goc.co.id/",
   },
   {
     title: "Sales Monitoring Dashboard",
