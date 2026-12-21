@@ -17,7 +17,11 @@ The layout follows the Developer X template as its reference, re-colored to Sugi
 
 - **Hero**: a centered "Fullstack Developer" headline with the portrait in the middle on a navy-to-slate circle, floating React / Laravel / MySQL chips, a short intro with Hire me and CV buttons, stat cards, and a running keyword band
 - **About**: a half-body portrait on a neutral card with a fine grid, a "Based in Jakarta" tag, the bio, stat cards and previous companies
-- **Sections**: Quick links, About, Services (frontend, backend, data) with a tools marquee, Portfolio (one featured project plus four cards), a call-to-action band, the Experience timeline, Contact, and Footer
+- **Sections**: Quick links, About, Services (frontend, backend, data) with a two-row tools marquee, Portfolio, a call-to-action band, the Experience timeline, Growth (certificates and what I'm learning), Contact, and Footer
+- **Hero skills**: eight skill chips with real logos around the portrait (React, TypeScript, Tailwind CSS, MySQL, Laravel, PHP, REST API, SQL Server)
+- **Tools marquee**: two rows of the tech stack; the first runs right to left, the second left to right, and both pause on hover
+- **Portfolio**: a project grid with filters for All, Solo build and Collaboration. Every card shows whether I built it end to end or with a team, and team projects show my role
+- **Blog**: articles at `/blog`, written in a Sanity Studio embedded at `/studio`
 - **Light / dark mode**: follows the system setting on the first visit and remembers the visitor's choice
 - **Motion** (Framer Motion, in `components/animated-text.tsx` and `components/reveal.tsx`):
   - "Fullstack" flips in letter by letter in 3D, and "Developer" rises out of a mask with a 3D tilt
@@ -53,11 +57,13 @@ All colors are defined as CSS variables in `app/globals.css` (`:root` for light 
 
 ## Featured Work
 
-- **GOC Career Portal**: a recruitment platform for vacancies, candidate pipelines and hiring workflows
-- **E-Retur Management System**: distributor return submission, tracking and history
-- **GOECLAIM Claim Management**: promo claim submission with document validation
-- **Sales Monitoring Dashboard**: reporting on sales performance and distribution
-- **IT Asset Management System**: asset registration, lifecycle tracking and reporting
+| Project | Built | What it does |
+| --- | --- | --- |
+| GOC Career Portal | Solo | Recruitment platform for vacancies, candidate pipelines and hiring workflows |
+| E-Retur Management System | Solo | Distributor return submission, tracking and history |
+| GOECLAIM Claim Management | Team | Promo claim submission with document validation |
+| Sales Monitoring Dashboard | Solo | Reporting on sales performance and distribution |
+| IT Asset Management System | Solo | Asset registration, lifecycle tracking and reporting |
 
 ## Tech Stack
 
@@ -67,10 +73,17 @@ All colors are defined as CSS variables in `app/globals.css` (`:root` for light 
 - Framer Motion
 - Lucide and React Icons
 - Self-hosted Devicon SVGs for the tools marquee
+- Sanity (headless CMS) for the blog, via `next-sanity`
 
 ## Editing Content
 
-All text lives in `lib/data.ts`. This includes the profile, stats, services, tech stack, projects, experience and navigation links. Edit that file to update the site without touching the layout.
+All text lives in `lib/data.ts`. This includes the profile, stats, hero skills, services, tech stack, projects, experience, certificates, learning topics and navigation links. Edit that file to update the site without touching the layout.
+
+- **Projects**: set `ownership` to `"solo"` (built end to end by me) or `"team"` (collaboration), and give team projects a `role`. Leave `image` as `null` until a screenshot is ready.
+- **Certificates**: `title`, `issuer`, `year`, and an optional `url` for a "Verify" link.
+- **Learning**: `topic`, a short `note`, and a `status` of `Learning`, `Exploring` or `Building`.
+
+Entries marked `placeholder: true` with `[isi]` text are slots waiting for real content. Replace them before deploying.
 
 The photos are transparent WebP files in `public/images/`:
 
@@ -89,6 +102,8 @@ app/
   icon.svg            favicon (adapts to light/dark)
   favicon.ico         fallback favicon
   apple-icon.png      iOS home-screen icon
+  blog/               /blog list and /blog/[slug] article pages (ISR, 60 s)
+  studio/             embedded Sanity Studio at /studio
 components/
   navbar.tsx          header, logo, mobile menu
   logo-mark.tsx       S pill logo mark
@@ -96,8 +111,16 @@ components/
   contact-form.tsx    contact form (opens the mail app)
   reveal.tsx          scroll fade-in wrapper
   animated-text.tsx   3D headline letters, heading word reveal, stat counters
+  hero-chips.tsx      skill chips around the hero photo
+  projects-grid.tsx   portfolio grid with Solo / Collaboration filters
+  post-card.tsx       blog article card
 lib/
   data.ts             site content
+sanity/
+  env.ts              Sanity project settings (from environment variables)
+  client.ts           queries for posts, image URLs
+  schemaTypes/        blog post schema used by the Studio
+sanity.config.ts      Studio configuration
 public/
   images/             photos and project previews
   icons/              tech stack icons
@@ -113,6 +136,16 @@ npm run build     # production build
 npm run start     # serve the production build
 npm run lint
 ```
+
+## Blog (Sanity)
+
+The blog reads published posts from Sanity and refreshes every 60 seconds. Until a project is connected, `/blog` shows "No articles yet" and `/studio` shows setup instructions, so the site still builds.
+
+1. Create a free project at [sanity.io/manage](https://www.sanity.io/manage) and note its **Project ID**. Use the `production` dataset.
+2. Copy `.env.example` to `.env.local` and fill in `NEXT_PUBLIC_SANITY_PROJECT_ID`.
+3. Add the same variables in Vercel → Project → Settings → Environment Variables, then redeploy.
+4. In Sanity → API → CORS origins, add `http://localhost:3000` and `https://sugiono.my.id`, both with credentials allowed.
+5. Open `/studio`, sign in with your Sanity account, and create a **Blog post**: title, slug, short summary, cover image, publish date, tags and content. Published posts appear on `/blog` within a minute.
 
 ## Deployment
 

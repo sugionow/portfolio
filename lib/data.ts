@@ -87,9 +87,22 @@ export const services = [
   },
 ];
 
-export const projects = [
+export type Project = {
+  title: string;
+  category: string;
+  image: string | null;
+  /** "solo": built end to end by me. "team": collaboration, with my role. */
+  ownership: "solo" | "team";
+  role?: string;
+  tags: string[];
+  description: string;
+  placeholder?: boolean;
+};
+
+export const projects: Project[] = [
   {
     title: "GOC Career Portal",
+    ownership: "solo",
     category: "Recruitment Platform",
     image: "/career-preview.png",
     tags: ["Laravel", "MySQL", "REST API", "Tailwind CSS"],
@@ -98,6 +111,7 @@ export const projects = [
   },
   {
     title: "E-Retur Management System",
+    ownership: "solo",
     category: "Return Workflow Platform",
     image: "/eretur-preview.png",
     tags: ["Laravel", "MySQL", "JavaScript"],
@@ -106,6 +120,8 @@ export const projects = [
   },
   {
     title: "GOECLAIM Claim Management",
+    ownership: "team",
+    role: "[isi peran Anda, mis. Backend developer: API klaim dan validasi dokumen]",
     category: "Claim Submission System",
     image: "/claim-preview.png",
     tags: ["Laravel", "PHP", "MySQL"],
@@ -114,6 +130,7 @@ export const projects = [
   },
   {
     title: "Sales Monitoring Dashboard",
+    ownership: "solo",
     category: "Sales Reporting Platform",
     image: "/monitoring-system.png",
     tags: ["Laravel", "SQL Server", "Reporting"],
@@ -122,11 +139,32 @@ export const projects = [
   },
   {
     title: "IT Asset Management System",
+    ownership: "solo",
     category: "Internal Operations",
     image: "/images/asset-management.svg",
     tags: ["Laravel", "Bootstrap", "MySQL", "jQuery"],
     description:
       "Asset registration, lifecycle tracking, monitoring, and reporting for internal IT operations at PT Speedlab Indonesia.",
+  },
+  // ---- [isi] Slot project baru: ganti isinya dengan project asli, lalu hapus "placeholder: true" ----
+  {
+    title: "[isi] Nama project solo",
+    category: "[isi] Kategori",
+    image: null,
+    ownership: "solo",
+    tags: ["[isi]", "[isi]"],
+    description: "[isi] Satu atau dua kalimat: masalah yang diselesaikan dan untuk siapa.",
+    placeholder: true,
+  },
+  {
+    title: "[isi] Nama project kolaborasi",
+    category: "[isi] Kategori",
+    image: null,
+    ownership: "team",
+    role: "[isi] Peran Anda di tim",
+    tags: ["[isi]", "[isi]"],
+    description: "[isi] Satu atau dua kalimat: masalah yang diselesaikan dan untuk siapa.",
+    placeholder: true,
   },
 ];
 
@@ -174,11 +212,38 @@ export const experiences = [
   },
 ];
 
+// ---- [isi] Ganti dengan sertifikat asli; url boleh null jika tidak ada link verifikasi ----
+export const certificates: {
+  title: string;
+  issuer: string;
+  year: string;
+  url: string | null;
+  placeholder?: boolean;
+}[] = [
+  { title: "[isi] Nama sertifikat", issuer: "[isi] Penerbit", year: "[isi]", url: null, placeholder: true },
+  { title: "[isi] Nama sertifikat", issuer: "[isi] Penerbit", year: "[isi]", url: null, placeholder: true },
+  { title: "[isi] Nama sertifikat", issuer: "[isi] Penerbit", year: "[isi]", url: null, placeholder: true },
+];
+
+// ---- [isi] Topik yang sedang diminati / dipelajari ----
+export const learning: {
+  topic: string;
+  note: string;
+  status: "Learning" | "Exploring" | "Building";
+  placeholder?: boolean;
+}[] = [
+  { topic: "[isi] Topik", note: "[isi] Kenapa Anda mempelajarinya / apa yang sedang dibuat", status: "Learning", placeholder: true },
+  { topic: "[isi] Topik", note: "[isi] Kenapa Anda mempelajarinya / apa yang sedang dibuat", status: "Exploring", placeholder: true },
+  { topic: "[isi] Topik", note: "[isi] Kenapa Anda mempelajarinya / apa yang sedang dibuat", status: "Building", placeholder: true },
+];
+
+// Absolute hash links so the menu also works from /blog pages
 export const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Portfolio", href: "#portfolio" },
-  { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/#home" },
+  { label: "About", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "Portfolio", href: "/#portfolio" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/#contact" },
 ];

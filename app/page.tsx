@@ -9,15 +9,21 @@ import {
   MapPin,
   MonitorSmartphone,
   Server,
+  Award,
+  BadgeCheck,
+  Sparkles,
 } from "lucide-react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import Navbar from "@/components/navbar";
 import Reveal from "@/components/reveal";
 import ContactForm from "@/components/contact-form";
 import HeroChips from "@/components/hero-chips";
+import ProjectsGrid from "@/components/projects-grid";
 import { CountUp, RiseWord, SplitChars, WordsReveal } from "@/components/animated-text";
 import {
+  certificates,
   companies,
+  learning,
   experiences,
   navLinks,
   profile,
@@ -32,6 +38,15 @@ const socials = [
   { label: "LinkedIn", href: profile.linkedin, icon: FaLinkedinIn },
   { label: "Email", href: `mailto:${profile.email}`, icon: Mail },
 ];
+
+// Entries still holding "[isi]" placeholder text stay hidden until real data is filled in lib/data.ts.
+const isFilled = (text?: string) => Boolean(text) && !text!.includes("[isi");
+const liveProjects = projects
+  .filter((p) => !p.placeholder)
+  .map((p) => (isFilled(p.role) ? p : { ...p, role: undefined }));
+const liveCertificates = certificates.filter((c) => !c.placeholder);
+const liveLearning = learning.filter((l) => !l.placeholder);
+const showGrowth = liveCertificates.length > 0 || liveLearning.length > 0;
 
 const serviceIcons = {
   frontend: MonitorSmartphone,
@@ -90,21 +105,10 @@ function SocialButtons() {
   );
 }
 
-function Tag({ children, solid = false }: { children: string; solid?: boolean }) {
-  return (
-    <span
-      className={`rounded-full px-3.5 py-1.5 text-xs font-semibold ${
-        solid ? "bg-panel text-white" : "bg-accent-soft text-accent"
-      }`}
-    >
-      {children}
-    </span>
-  );
-}
-
 export default function Home() {
-  const [featured, ...otherProjects] = projects;
-  const marquee = [...techStack, ...techStack];
+  // Tools marquee: two rows moving in opposite directions, each list doubled for a seamless loop
+  const half = Math.ceil(techStack.length / 2);
+  const toolRows = [techStack.slice(0, half), techStack.slice(half)];
   const band = [...bandWords, ...bandWords];
 
   return (
@@ -239,7 +243,7 @@ export default function Home() {
         {/* ---------------- About ---------------- */}
         <section id="about" className="bg-soft py-24 lg:py-32">
           <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-            <div className="relative mx-auto w-full max-w-md">
+            <div className="relative mx-auto w-full max-w-md lg:mx-0">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-line bg-card">
                 <div
                   aria-hidden
@@ -337,25 +341,27 @@ export default function Home() {
             <p className="text-center text-lg font-semibold text-ink">
               Tools I use every day
             </p>
-            <div className="marquee relative mt-8 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-              <ul className="marquee-track flex w-max gap-5 py-3">
-                {marquee.map((t, i) => (
-                  <li
-                    key={`${t.name}-${i}`}
-                    aria-hidden={i >= techStack.length}
-                    className="flex w-60 shrink-0 items-center gap-4 rounded-3xl border border-line bg-card p-4 shadow-card"
-                  >
-                    <span className="grid size-12 shrink-0 place-items-center rounded-full bg-soft">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={t.icon} alt="" width={26} height={26} className="size-[26px]" />
-                    </span>
-                    <span>
-                      <span className="block font-bold text-ink">{t.name}</span>
-                      <span className="block text-sm text-muted">{t.note}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
+            <div className="marquee relative mt-8 space-y-4 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+              {toolRows.map((row, r) => (
+                <ul key={r} className={`flex w-max gap-5 py-1 ${r === 0 ? "marquee-track" : "marquee-track-reverse"}`}>
+                  {[...row, ...row].map((t, i) => (
+                    <li
+                      key={`${t.name}-${i}`}
+                      aria-hidden={i >= row.length}
+                      className="flex w-60 shrink-0 items-center gap-4 rounded-3xl border border-line bg-card p-4 shadow-card"
+                    >
+                      <span className="grid size-12 shrink-0 place-items-center rounded-full bg-soft">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={t.icon} alt="" width={26} height={26} className="size-[26px]" />
+                      </span>
+                      <span>
+                        <span className="block font-bold text-ink">{t.name}</span>
+                        <span className="block text-sm text-muted">{t.note}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ))}
             </div>
           </div>
         </section>
@@ -367,66 +373,17 @@ export default function Home() {
               <div className="max-w-2xl">
                 <Eyebrow>My portfolio</Eyebrow>
                 <SectionTitle>Take a look at the latest projects I&apos;ve done</SectionTitle>
+                <p className="mt-5 text-lg leading-relaxed text-muted">
+                  Systems I built end to end on my own, and team projects where I owned my part.
+                </p>
               </div>
               <a href={profile.github} target="_blank" rel="noreferrer" className={`${btnSecondary} shrink-0`}>
                 <FaGithub className="size-5" /> View GitHub
               </a>
             </div>
 
-            {/* Featured project */}
-            <div className="mt-14">
-              <article className="group grid overflow-hidden rounded-3xl border border-line bg-card shadow-card transition hover:shadow-card-lg lg:grid-cols-[1.25fr_1fr]">
-                <div className="overflow-hidden border-b border-line bg-soft lg:border-r lg:border-b-0">
-                  <Image
-                    src={featured.image}
-                    alt={`${featured.title} preview`}
-                    width={1200}
-                    height={750}
-                    sizes="(min-width: 1024px) 700px, 100vw"
-                    className="aspect-[16/10] h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="flex flex-col justify-center p-8 sm:p-10">
-                  <p className="font-semibold text-accent">Featured project</p>
-                  <h3 className="mt-3 text-3xl font-extrabold text-ink">{featured.title}</h3>
-                  <p className="mt-4 text-lg leading-relaxed text-muted">{featured.description}</p>
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    <Tag solid>{featured.category}</Tag>
-                    {featured.tags.map((t) => (
-                      <Tag key={t}>{t}</Tag>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <div className="mt-8 grid gap-8 md:grid-cols-2">
-              {otherProjects.map((p) => (
-                <div key={p.title}>
-                  <article className="group h-full overflow-hidden rounded-3xl border border-line bg-card shadow-card transition hover:-translate-y-1 hover:shadow-card-lg">
-                    <div className="overflow-hidden border-b border-line bg-soft">
-                      <Image
-                        src={p.image}
-                        alt={`${p.title} preview`}
-                        width={1200}
-                        height={750}
-                        sizes="(min-width: 768px) 600px, 100vw"
-                        className="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-[1.04]"
-                      />
-                    </div>
-                    <div className="p-7 sm:p-8">
-                      <div className="flex flex-wrap gap-2">
-                        <Tag solid>{p.category}</Tag>
-                        {p.tags.map((t) => (
-                          <Tag key={t}>{t}</Tag>
-                        ))}
-                      </div>
-                      <h3 className="mt-5 text-2xl font-bold text-ink">{p.title}</h3>
-                      <p className="mt-3 leading-relaxed text-muted">{p.description}</p>
-                    </div>
-                  </article>
-                </div>
-              ))}
+            <div className="mt-12">
+              <ProjectsGrid projects={liveProjects} />
             </div>
           </div>
         </section>
@@ -531,8 +488,76 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ---------------- Certificates & learning ---------------- */}
+        {showGrowth && (
+        <section id="growth" className="py-24 lg:py-32">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <Reveal className="max-w-2xl">
+              <Eyebrow>Growth</Eyebrow>
+              <SectionTitle>Certificates and what I&apos;m learning now</SectionTitle>
+            </Reveal>
+
+            <div className="mt-14 grid gap-10 lg:grid-cols-2 lg:gap-12">
+              {liveCertificates.length > 0 && (
+              <Reveal>
+                <h3 className="flex items-center gap-2.5 text-xl font-bold text-ink">
+                  <Award className="size-5 text-accent" aria-hidden /> Certificates
+                </h3>
+                <ul className="mt-6 space-y-4">
+                  {liveCertificates.map((c, i) => (
+                    <li key={`${c.title}-${i}`} className="flex items-center gap-4 rounded-3xl border border-line bg-card p-5 shadow-card">
+                      <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent">
+                        <BadgeCheck className="size-5" aria-hidden />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="font-bold text-ink">{c.title}</p>
+                        <p className="mt-0.5 font-mono text-sm text-muted">
+                          {c.issuer} · {c.year}
+                        </p>
+                      </div>
+                      {c.url ? (
+                        <a
+                          href={c.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full border border-line px-4 text-sm font-semibold text-ink transition-colors hover:border-accent/40 hover:text-accent"
+                        >
+                          Verify <ArrowUpRight className="size-4" aria-hidden />
+                        </a>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+              )}
+
+              {liveLearning.length > 0 && (
+              <Reveal delay={0.1}>
+                <h3 className="flex items-center gap-2.5 text-xl font-bold text-ink">
+                  <Sparkles className="size-5 text-accent" aria-hidden /> Currently learning
+                </h3>
+                <ul className="mt-6 space-y-4">
+                  {liveLearning.map((l, i) => (
+                    <li key={`${l.topic}-${i}`} className="rounded-3xl border border-line bg-card p-5 shadow-card">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <p className="font-bold text-ink">{l.topic}</p>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 font-mono text-xs font-medium text-accent">
+                          <span className="size-1.5 rounded-full bg-accent" aria-hidden /> {l.status}
+                        </span>
+                      </div>
+                      <p className="mt-2 leading-relaxed text-muted">{l.note}</p>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+              )}
+            </div>
+          </div>
+        </section>
+        )}
+
         {/* ---------------- Contact ---------------- */}
-        <section id="contact" className="py-24 lg:py-32">
+        <section id="contact" className={`${showGrowth ? "bg-soft " : ""}py-24 lg:py-32`}>
           <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
               <Eyebrow>Contact</Eyebrow>
@@ -543,7 +568,7 @@ export default function Home() {
                 Have a system to build, an API to integrate, or a workflow to digitize? Send me a message and I&apos;ll get back to you soon.
               </p>
 
-              <div className="relative mt-10 overflow-hidden rounded-[2rem] border border-line bg-soft">
+              <div className={`relative mt-10 overflow-hidden rounded-[2rem] border border-line ${showGrowth ? "bg-card" : "bg-soft"}`}>
                 <div className="grid grid-cols-[1fr_auto] items-end">
                   <div className="space-y-4 p-6 sm:p-8">
                     <a href={`mailto:${profile.email}`} className="group block">

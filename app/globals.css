@@ -94,6 +94,11 @@ body {
   animation: marquee 40s linear infinite;
 }
 
+/* Second tools row: same loop, played backwards so it travels left to right */
+.marquee-track-reverse {
+  animation: marquee 40s linear infinite reverse;
+}
+
 .marquee-track-fast {
   animation: marquee 28s linear infinite;
 }
@@ -114,7 +119,8 @@ body {
   -webkit-text-stroke: 1.5px var(--line);
 }
 
-.marquee:hover .marquee-track {
+.marquee:hover .marquee-track,
+.marquee:hover .marquee-track-reverse {
   animation-play-state: paused;
 }
 
@@ -123,6 +129,7 @@ body {
     scroll-behavior: auto;
   }
   .marquee-track,
+  .marquee-track-reverse,
   .marquee-track-fast {
     animation: none;
   }
