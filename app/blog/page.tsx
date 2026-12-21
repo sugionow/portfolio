@@ -6,7 +6,7 @@ import { getPosts } from "@/sanity/client";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Blog | Sugiono",
+  title: "Blog",
   description: "Notes on Laravel, React, databases and building enterprise web systems end to end.",
 };
 

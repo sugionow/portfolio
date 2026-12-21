@@ -17,10 +17,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPost(slug);
-  if (!post) return { title: "Article not found | Sugiono" };
+  if (!post) return { title: "Article not found" };
   const cover = post.coverImage ? imageUrl(post.coverImage, 1200, 630) : null;
   return {
-    title: `${post.title} | Sugiono`,
+    title: post.title,
     description: post.excerpt,
     openGraph: { title: post.title, description: post.excerpt, type: "article", images: cover ? [cover] : undefined },
   };
@@ -95,7 +95,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           <Image src={cover} alt={post.coverImage?.alt ?? ""} width={1600} height={900} preload sizes="(min-width: 768px) 768px, 100vw" className="h-auto w-full" />
         </div>
       ) : null}
-      <div className="mt-10 max-w-prose text-lg leading-[1.75] text-body">
+      <div className="mt-10 max-w-prose text-lg leading-[1.75] text-body [overflow-wrap:anywhere]">
         <PortableText value={post.body ?? []} components={components} />
       </div>
     </article>
