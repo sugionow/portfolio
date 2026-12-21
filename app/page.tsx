@@ -12,6 +12,7 @@ import {
   Award,
   BadgeCheck,
   Sparkles,
+  Wrench,
 } from "lucide-react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import Navbar from "@/components/navbar";
@@ -24,6 +25,7 @@ import {
   certificates,
   companies,
   learning,
+  maintainedSystems,
   experiences,
   navLinks,
   profile,
@@ -385,6 +387,23 @@ export default function Home() {
             <div className="mt-12">
               <ProjectsGrid projects={liveProjects} />
             </div>
+
+            <Reveal className="mt-12">
+              <h3 className="flex items-center gap-2.5 text-lg font-bold text-ink">
+                <Wrench className="size-5 text-accent" aria-hidden /> Also maintained and extended
+              </h3>
+              <p className="mt-2 max-w-2xl text-muted">
+                Live systems I keep running and grow with new features.
+              </p>
+              <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+                {maintainedSystems.map((m) => (
+                  <li key={m.title} className="rounded-3xl border border-line bg-card p-5 shadow-card">
+                    <p className="font-bold text-ink">{m.title}</p>
+                    <p className="mt-1 font-mono text-sm text-muted">{m.note}</p>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
         </section>
 
@@ -503,13 +522,13 @@ export default function Home() {
               </SectionTitle>
             </Reveal>
 
-            <div className={`mt-14 grid gap-10 lg:gap-12 ${liveCertificates.length > 0 && liveLearning.length > 0 ? "lg:grid-cols-2" : ""}`}>
+            <div className="mt-14 grid gap-14">
               {liveCertificates.length > 0 && (
               <Reveal>
                 <h3 className="flex items-center gap-2.5 text-xl font-bold text-ink">
                   <Award className="size-5 text-accent" aria-hidden /> Certificates
                 </h3>
-                <ul className={`mt-6 grid gap-4 ${liveLearning.length > 0 ? "" : "md:grid-cols-2"}`}>
+                <ul className="mt-6 grid gap-4 md:grid-cols-2">
                   {liveCertificates.map((c, i) => (
                     <li key={`${c.title}-${i}`} className="flex items-center gap-4 rounded-3xl border border-line bg-card p-5 shadow-card">
                       <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent">
@@ -546,7 +565,7 @@ export default function Home() {
                 <h3 className="flex items-center gap-2.5 text-xl font-bold text-ink">
                   <Sparkles className="size-5 text-accent" aria-hidden /> Currently learning
                 </h3>
-                <ul className="mt-6 space-y-4">
+                <ul className="mt-6 grid gap-4 md:grid-cols-3">
                   {liveLearning.map((l, i) => (
                     <li key={`${l.topic}-${i}`} className="rounded-3xl border border-line bg-card p-5 shadow-card">
                       <div className="flex flex-wrap items-center justify-between gap-3">

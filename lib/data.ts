@@ -122,7 +122,7 @@ export const projects: Project[] = [
   {
     title: "GOECLAIM Claim Management",
     ownership: "team",
-    role: "[isi peran Anda, mis. Backend developer: API klaim dan validasi dokumen]",
+    role: "Fullstack Web Developer",
     category: "Claim Submission System",
     image: "/claim-preview.png",
     tags: ["Laravel", "PHP", "MySQL"],
@@ -226,7 +226,7 @@ export const experiences = [
   },
 ];
 
-// From the LinkedIn profile. Add issuer, year or a verification url when known.
+// From the LinkedIn profile (Licenses & certifications and Patents).
 export const certificates: {
   title: string;
   kind: "Certificate" | "Patent";
@@ -236,23 +236,45 @@ export const certificates: {
   placeholder?: boolean;
 }[] = [
   { title: "Sistem Manajemen Restoran dengan Menu Kode QR pada Ma-eum K-Food", kind: "Patent", url: null },
-  { title: "Belajar Penerapan Data Science dengan Microsoft Fabric dan Membangun Aplikasi Gen AI dengan Microsoft Azure", kind: "Certificate", url: null },
-  { title: "Spec-Driven Development dengan Kiro", kind: "Certificate", url: null },
-  { title: "Belajar Dasar Cloud dan Gen AI di AWS", kind: "Certificate", url: null },
-  { title: "Belajar Penerapan Data Science dengan Microsoft Fabric", kind: "Certificate", url: null },
-  { title: "Memulai Pemrograman dengan Python", kind: "Certificate", url: null },
+  { title: "Belajar Penerapan Data Science dengan Microsoft Fabric dan Membangun Aplikasi Gen AI dengan Microsoft Azure", kind: "Certificate", issuer: "Microsoft Elevate", year: "Oct 2026", url: null },
+  { title: "Membangun Aplikasi Gen AI dengan Microsoft Azure", kind: "Certificate", issuer: "Dicoding Indonesia", year: "Sep 2026", url: "https://www.dicoding.com/certificates/L4PQWQ894PO1" },
+  { title: "Belajar Penerapan Data Science dengan Microsoft Fabric", kind: "Certificate", issuer: "Dicoding Indonesia", year: "Sep 2026", url: "https://www.dicoding.com/certificates/07Z6Q8Q5RZQR" },
+  { title: "Belajar Machine Learning untuk Pemula", kind: "Certificate", issuer: "Dicoding Indonesia", year: "Sep 2026", url: "https://www.dicoding.com/certificates/6RPNOWQN5X2M" },
+  { title: "Belajar Dasar Cloud dan Gen AI di AWS", kind: "Certificate", issuer: "Dicoding Indonesia", year: "Sep 2026", url: "https://www.dicoding.com/certificates/81P2KGM4QXOY" },
+  { title: "Memulai Pemrograman dengan Python", kind: "Certificate", issuer: "Dicoding Indonesia", year: "Sep 2026", url: "https://www.dicoding.com/certificates/ERZR702KNZYV" },
+  { title: "IELTS Introduction", kind: "Certificate", issuer: "MySkill", year: "Sep 2026", url: null },
+  { title: "Spec-Driven Development dengan Kiro", kind: "Certificate", issuer: "Dicoding Indonesia", year: "Aug 2026", url: "https://www.dicoding.com/certificates/JLX1KG2K5P72" },
 ];
 
-// ---- [isi] Topik yang sedang diminati / dipelajari ----
+// What I'm learning now, following on from the 2026 certificates.
 export const learning: {
   topic: string;
   note: string;
   status: "Learning" | "Exploring" | "Building";
   placeholder?: boolean;
 }[] = [
-  { topic: "[isi] Topik", note: "[isi] Kenapa Anda mempelajarinya / apa yang sedang dibuat", status: "Learning", placeholder: true },
-  { topic: "[isi] Topik", note: "[isi] Kenapa Anda mempelajarinya / apa yang sedang dibuat", status: "Exploring", placeholder: true },
-  { topic: "[isi] Topik", note: "[isi] Kenapa Anda mempelajarinya / apa yang sedang dibuat", status: "Building", placeholder: true },
+  {
+    topic: "Generative AI in business apps",
+    note: "Taking the Azure and AWS Gen AI courses further: where LLM features such as search, summaries and assistants fit inside internal Laravel and React systems.",
+    status: "Learning",
+  },
+  {
+    topic: "Data science and machine learning",
+    note: "Microsoft Fabric and ML fundamentals, aimed at smarter reporting on the sales and operational data I already work with.",
+    status: "Exploring",
+  },
+  {
+    topic: "Spec-driven development",
+    note: "Writing the spec before the code with Kiro, so AI-assisted features stay planned, reviewable and easy to maintain.",
+    status: "Learning",
+  },
+];
+
+// Systems I maintain and extend (not built from scratch), shown under the portfolio grid.
+export const maintainedSystems = [
+  { title: "Budgeting System", note: "Maintenance and new features" },
+  { title: "Incentive Management System", note: "Maintenance and new features" },
+  { title: "Deposit Slip Management System", note: "Maintenance and new features" },
 ];
 
 // Absolute hash links so the menu also works from /blog pages
