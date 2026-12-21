@@ -12,6 +12,8 @@ Live site: [https://sugiono.my.id](https://sugiono.my.id)
 | ![About section, light mode](public/preview-about.png) | ![About section, dark mode](public/preview-about-dark.png) |
 | ![Portfolio, light mode](public/preview-portfolio.png) | ![Portfolio, dark mode](public/preview-portfolio-dark.png) |
 | ![Certificates and learning, light mode](public/preview-growth.png) | ![Certificates and learning, dark mode](public/preview-growth-dark.png) |
+| ![Blog list, light mode](public/preview-blog.png) | ![Blog list, dark mode](public/preview-blog-dark.png) |
+| ![Blog article, light mode](public/preview-article.png) | ![Blog article, dark mode](public/preview-article-dark.png) |
 
 ## Design
 
@@ -24,7 +26,7 @@ The layout follows the Developer X template as its reference, re-colored to Sugi
 - **Tools marquee**: two rows of the tech stack; the first runs right to left, the second left to right, and both pause on hover
 - **Portfolio**: a project grid with filters for All, Solo build and Collaboration. Every card shows whether I built it end to end or with a team, and team projects show my role. Below the grid, "Also maintained and extended" lists live systems I maintain and add features to
 - **Growth**: a patent and eight certificates with issuer and date (Dicoding certificates link to their public verification page), plus three topics I'm currently learning
-- **Blog**: articles at `/blog`, written in a Sanity Studio embedded at `/studio`
+- **Blog**: articles at `/blog` ([sugiono.my.id/blog](https://sugiono.my.id/blog)), written in a Sanity Studio embedded at `/studio`. Article pages use a readable column with headings, lists, quotes, images and code blocks with a language label, plus the cover as the social share image
 - **Light / dark mode**: follows the system setting on the first visit and remembers the visitor's choice
 - **Motion** (Framer Motion, in `components/animated-text.tsx` and `components/reveal.tsx`):
   - "Fullstack" flips in letter by letter in 3D, and "Developer" rises out of a mask with a 3D tilt
@@ -166,13 +168,21 @@ npm run lint
 
 ## Blog (Sanity)
 
-The blog reads published posts from Sanity and refreshes every 60 seconds. Until a project is connected, `/blog` shows "No articles yet" and `/studio` shows setup instructions, so the site still builds.
+The blog is connected to the Sanity project **Myblog** (Project ID `ukcdjvqm`, public dataset `production`). It reads published posts and refreshes every 60 seconds, so a new post goes live without a redeploy. If Sanity is unreachable, `/blog` shows "No articles yet" and the site still builds.
+
+### Writing a post
+
+1. Open [sugiono.my.id/studio](https://sugiono.my.id/studio) and sign in with the account that owns the Sanity project.
+2. Create a **Blog post**: title, slug (click Generate), a short excerpt, cover image with alt text, publish date, tags and the body.
+3. Click **Publish**. The post appears on `/blog` within a minute. Posts with a future publish date stay hidden until that date.
+
+### Setup (for a new Sanity project)
 
 1. The Project ID is public, so it is set as the default in `sanity/env.ts`. To use another project, set `NEXT_PUBLIC_SANITY_PROJECT_ID` in `.env.local` (copy `.env.example`) and in Vercel → Project → Settings → Environment Variables.
 2. In [sanity.io/manage](https://www.sanity.io/manage), make sure that project has a public dataset named `production`.
 3. Redeploy after changing environment variables.
 4. In Sanity → API → CORS origins, add `http://localhost:3000` and `https://sugiono.my.id`, both with credentials allowed.
-5. Open `/studio`, sign in with your Sanity account, and create a **Blog post**: title, slug, short summary, cover image, publish date, tags and content. Published posts appear on `/blog` within a minute.
+5. Note: the Project ID is shown on the project's overview page in sanity.io/manage. Do not confuse it with the Organization ID next to it.
 
 ## Deployment
 
