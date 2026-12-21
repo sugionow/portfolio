@@ -10,22 +10,25 @@ Live site: [https://sugiono.my.id](https://sugiono.my.id)
 | --- | --- |
 | ![Hero, light mode](public/preview.png) | ![Hero, dark mode](public/preview-dark.png) |
 | ![About section, light mode](public/preview-about.png) | ![About section, dark mode](public/preview-about-dark.png) |
+| ![Portfolio, light mode](public/preview-portfolio.png) | ![Portfolio, dark mode](public/preview-portfolio-dark.png) |
+| ![Certificates and learning, light mode](public/preview-growth.png) | ![Certificates and learning, dark mode](public/preview-growth-dark.png) |
 
 ## Design
 
 The layout follows the Developer X template as its reference, re-colored to Sugiono's brand guideline.
 
-- **Hero**: a centered "Fullstack Developer" headline with the portrait in the middle on a navy-to-slate circle, floating React / Laravel / MySQL chips, a short intro with Hire me and CV buttons, stat cards, and a running keyword band
+- **Hero**: a centered "Fullstack Developer" headline with the portrait in the middle on a navy-to-slate circle, eight floating skill chips, a short intro with Hire me and CV buttons, stat cards, and a running keyword band
 - **About**: a half-body portrait on a neutral card with a fine grid, a "Based in Jakarta" tag, the bio, stat cards and previous companies
 - **Sections**: Quick links, About, Services (frontend, backend, data) with a two-row tools marquee, Portfolio, a call-to-action band, the Experience timeline, Growth (certificates and what I'm learning), Contact, and Footer
 - **Hero skills**: eight skill chips with real logos around the portrait (React, TypeScript, Tailwind CSS, MySQL, Laravel, PHP, REST API, SQL Server)
 - **Tools marquee**: two rows of the tech stack; the first runs right to left, the second left to right, and both pause on hover
-- **Portfolio**: a project grid with filters for All, Solo build and Collaboration. Every card shows whether I built it end to end or with a team, and team projects show my role
+- **Portfolio**: a project grid with filters for All, Solo build and Collaboration. Every card shows whether I built it end to end or with a team, and team projects show my role. Below the grid, "Also maintained and extended" lists live systems I maintain and add features to
+- **Growth**: a patent and eight certificates with issuer and date (Dicoding certificates link to their public verification page), plus three topics I'm currently learning
 - **Blog**: articles at `/blog`, written in a Sanity Studio embedded at `/studio`
 - **Light / dark mode**: follows the system setting on the first visit and remembers the visitor's choice
 - **Motion** (Framer Motion, in `components/animated-text.tsx` and `components/reveal.tsx`):
   - "Fullstack" flips in letter by letter in 3D, and "Developer" rises out of a mask with a 3D tilt
-  - Stat numbers (3+, 7+, 3) count up from 0 when they scroll into view
+  - Stat numbers (3+, 7+, 4) count up from 0 when they scroll into view
   - Section headings rise in word by word, and content blocks fade in on scroll
   - Every animation and marquee turns off when `prefers-reduced-motion` is set, so text and numbers show immediately
 - **Typography**: Plus Jakarta Sans for the interface and JetBrains Mono for code-style labels
@@ -61,9 +64,32 @@ All colors are defined as CSS variables in `app/globals.css` (`:root` for light 
 | --- | --- | --- |
 | GOC Career Portal | Solo | Recruitment platform for vacancies, candidate pipelines and hiring workflows |
 | E-Retur Management System | Solo | Distributor return submission, tracking and history |
-| GOECLAIM Claim Management | Team | Promo claim submission with document validation |
+| GOECLAIM Claim Management | Team (Fullstack Web Developer) | Promo claim submission with document validation |
 | Sales Monitoring Dashboard | Solo | Reporting on sales performance and distribution |
 | IT Asset Management System | Solo | Asset registration, lifecycle tracking and reporting |
+
+Also maintained and extended: Budgeting System, Incentive Management System and Deposit Slip Management System.
+
+## Experience
+
+| Company | Role | Period |
+| --- | --- | --- |
+| PT Gloria Origita Cosmetics | IT Programmer | 2023 - Present |
+| PT Speedlab Indonesia | IT Programmer | 2022 - 2023 |
+| Maeum K-Food | Fullstack Developer | 2021 |
+| Can Creative Semarang | Backend Web Developer Intern | 2020 |
+
+## Certificates and Patent
+
+- Patent: Sistem Manajemen Restoran dengan Menu Kode QR pada Ma-eum K-Food
+- Belajar Penerapan Data Science dengan Microsoft Fabric dan Membangun Aplikasi Gen AI dengan Microsoft Azure (Microsoft Elevate, 2026)
+- Membangun Aplikasi Gen AI dengan Microsoft Azure (Dicoding, 2026)
+- Belajar Penerapan Data Science dengan Microsoft Fabric (Dicoding, 2026)
+- Belajar Machine Learning untuk Pemula (Dicoding, 2026)
+- Belajar Dasar Cloud dan Gen AI di AWS (Dicoding, 2026)
+- Memulai Pemrograman dengan Python (Dicoding, 2026)
+- IELTS Introduction (MySkill, 2026)
+- Spec-Driven Development dengan Kiro (Dicoding, 2026)
 
 ## Tech Stack
 
@@ -80,10 +106,11 @@ All colors are defined as CSS variables in `app/globals.css` (`:root` for light 
 All text lives in `lib/data.ts`. This includes the profile, stats, hero skills, services, tech stack, projects, experience, certificates, learning topics and navigation links. Edit that file to update the site without touching the layout.
 
 - **Projects**: set `ownership` to `"solo"` (built end to end by me) or `"team"` (collaboration), and give team projects a `role`. Leave `image` as `null` until a screenshot is ready.
-- **Certificates**: `title`, `issuer`, `year`, and an optional `url` for a "Verify" link.
+- **Certificates**: `title`, `kind` (`"Certificate"` or `"Patent"`), optional `issuer` and `year`, and a `url` (or `null`) for the "Verify" link.
+- **Maintained systems**: `maintainedSystems` holds systems I maintain and extend rather than built from scratch.
 - **Learning**: `topic`, a short `note`, and a `status` of `Learning`, `Exploring` or `Building`.
 
-Entries marked `placeholder: true` with `[isi]` text are slots waiting for real content. Replace them before deploying.
+Entries marked `placeholder: true` with `[isi]` text are slots waiting for real content. They are hidden on the site until the placeholder flag is removed, and a team `role` that still contains `[isi]` is hidden too. The Growth section only appears when it has real certificates or learning topics.
 
 The photos are transparent WebP files in `public/images/`:
 
@@ -117,7 +144,7 @@ components/
 lib/
   data.ts             site content
 sanity/
-  env.ts              Sanity project settings (from environment variables)
+  env.ts              Sanity project settings (project ID default, overridable by env)
   client.ts           queries for posts, image URLs
   schemaTypes/        blog post schema used by the Studio
 sanity.config.ts      Studio configuration
@@ -141,9 +168,9 @@ npm run lint
 
 The blog reads published posts from Sanity and refreshes every 60 seconds. Until a project is connected, `/blog` shows "No articles yet" and `/studio` shows setup instructions, so the site still builds.
 
-1. Create a free project at [sanity.io/manage](https://www.sanity.io/manage) and note its **Project ID**. Use the `production` dataset.
-2. Copy `.env.example` to `.env.local` and fill in `NEXT_PUBLIC_SANITY_PROJECT_ID`.
-3. Add the same variables in Vercel → Project → Settings → Environment Variables, then redeploy.
+1. The Project ID is public, so it is set as the default in `sanity/env.ts`. To use another project, set `NEXT_PUBLIC_SANITY_PROJECT_ID` in `.env.local` (copy `.env.example`) and in Vercel → Project → Settings → Environment Variables.
+2. In [sanity.io/manage](https://www.sanity.io/manage), make sure that project has a public dataset named `production`.
+3. Redeploy after changing environment variables.
 4. In Sanity → API → CORS origins, add `http://localhost:3000` and `https://sugiono.my.id`, both with credentials allowed.
 5. Open `/studio`, sign in with your Sanity account, and create a **Blog post**: title, slug, short summary, cover image, publish date, tags and content. Published posts appear on `/blog` within a minute.
 
