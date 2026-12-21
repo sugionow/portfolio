@@ -51,6 +51,18 @@ export const techStack = [
   { name: "Postman", icon: devicon("postman/postman-original.svg"), note: "API testing" },
 ];
 
+// Skill chips floating around the hero photo (left: frontend & data, right: backend)
+export const heroSkills = [
+  { name: "React", icon: "/icons/react.svg", side: "left" },
+  { name: "TypeScript", icon: "/icons/typescript.svg", side: "left" },
+  { name: "Tailwind CSS", icon: "/icons/tailwindcss.svg", side: "left" },
+  { name: "MySQL", icon: "/icons/mysql.svg", side: "left" },
+  { name: "Laravel", icon: "/icons/laravel.svg", side: "right" },
+  { name: "PHP", icon: "/icons/php.svg", side: "right" },
+  { name: "REST API", icon: null, side: "right" },
+  { name: "SQL Server", icon: "/icons/microsoftsqlserver.svg", side: "right" },
+] as const;
+
 export const services = [
   {
     key: "frontend",

@@ -14,6 +14,7 @@ import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import Navbar from "@/components/navbar";
 import Reveal from "@/components/reveal";
 import ContactForm from "@/components/contact-form";
+import HeroChips from "@/components/hero-chips";
 import { CountUp, RiseWord, SplitChars, WordsReveal } from "@/components/animated-text";
 import {
   companies,
@@ -157,16 +158,8 @@ export default function Home() {
                 className="relative w-full [mask-image:linear-gradient(to_bottom,black_82%,transparent)]"
               />
 
-              {/* Floating chips around the photo */}
-              <span className="absolute top-[38%] -left-4 hidden items-center gap-2 rounded-2xl border border-line bg-card/90 px-3.5 py-2.5 text-sm font-semibold text-ink shadow-card-lg backdrop-blur sm:inline-flex">
-                <MonitorSmartphone className="size-4 text-accent" /> React
-              </span>
-              <span className="absolute top-[55%] -right-6 hidden items-center gap-2 rounded-2xl border border-line bg-card/90 px-3.5 py-2.5 text-sm font-semibold text-ink shadow-card-lg backdrop-blur sm:inline-flex">
-                <Server className="size-4 text-accent" /> Laravel
-              </span>
-              <span className="absolute top-[72%] -left-8 hidden items-center gap-2 rounded-2xl border border-line bg-card/90 px-3.5 py-2.5 text-sm font-semibold text-ink shadow-card-lg backdrop-blur sm:inline-flex">
-                <Database className="size-4 text-accent" /> MySQL
-              </span>
+              {/* Floating skill chips around the photo */}
+              <HeroChips />
             </div>
 
             {/* Side content: below the photo on mobile, flanking it on desktop */}
