@@ -97,6 +97,8 @@ export type Project = {
   role?: string;
   tags: string[];
   description: string;
+  /** Public live site, shown as a "Live site" link on the card. */
+  url?: string;
   placeholder?: boolean;
 };
 
@@ -109,6 +111,17 @@ export const projects: Project[] = [
     tags: ["Laravel", "MySQL", "REST API", "Tailwind CSS"],
     description:
       "A recruitment portal to manage vacancies, candidate pipelines, and hiring workflows in a more structured way.",
+    url: "https://career.goc.co.id/",
+  },
+  {
+    title: "Nerman Brand Website",
+    ownership: "solo",
+    category: "Brand Website",
+    image: "/nerman-preview.png",
+    tags: ["WordPress", "Elementor"],
+    description:
+      "The official site for Nerman, a men's personal care brand: product pages, articles and tips, and store information.",
+    url: "https://nerman.id/",
   },
   {
     title: "E-Retur Management System",

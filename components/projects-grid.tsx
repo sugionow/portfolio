@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { UserRound, UsersRound } from "lucide-react";
+import { ArrowUpRight, UserRound, UsersRound } from "lucide-react";
 import type { Project } from "@/lib/data";
 
 type Filter = "all" | "solo" | "team";
@@ -112,13 +112,26 @@ function ProjectCard({ project: p, featured }: { project: Project; featured: boo
             <span className="text-body">{p.role}</span>
           </p>
         ) : null}
-        <ul className="mt-auto flex flex-wrap gap-2 pt-5">
-          {p.tags.map((t) => (
-            <li key={t} className="rounded-full border border-line px-3 py-1 font-mono text-xs text-body">
-              {t}
-            </li>
-          ))}
-        </ul>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
+          <ul className="flex flex-wrap gap-2">
+            {p.tags.map((t) => (
+              <li key={t} className="rounded-full border border-line px-3 py-1 font-mono text-xs text-body">
+                {t}
+              </li>
+            ))}
+          </ul>
+          {p.url ? (
+            <a
+              href={p.url}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Open ${p.title} live site`}
+              className="inline-flex min-h-11 items-center gap-1 rounded-full border border-line px-4 text-sm font-semibold text-ink transition-colors hover:border-accent/40 hover:text-accent"
+            >
+              Live site <ArrowUpRight className="size-4" aria-hidden />
+            </a>
+          ) : null}
+        </div>
       </div>
     </article>
   );
