@@ -21,12 +21,13 @@ export const profile = {
 export const stats = [
   { value: "3+", label: "Years of experience" },
   { value: "7+", label: "Enterprise systems delivered" },
-  { value: "3", label: "Companies worked with" },
+  { value: "4", label: "Companies worked with" },
 ];
 
 export const companies = [
   "PT Gloria Origita Cosmetics",
   "PT Speedlab Indonesia",
+  "Maeum K-Food",
   "Can Creative Semarang",
 ];
 
@@ -198,6 +199,19 @@ export const experiences = [
     tech: ["Laravel", "Bootstrap", "MySQL", "jQuery"],
   },
   {
+    position: "Fullstack Developer",
+    company: "Maeum K-Food",
+    period: "2021",
+    location: "Tegal, Indonesia",
+    description:
+      "Built a restaurant management system with QR code menus for Maeum K-Food, later recorded as a patent: Sistem Manajemen Restoran dengan Menu Kode QR pada Ma-eum K-Food.",
+    points: [
+      "Developed the restaurant management system end to end",
+      "Implemented QR code menus for diners",
+    ],
+    tech: [] as string[],
+  },
+  {
     position: "Backend Web Developer Intern",
     company: "Can Creative Semarang",
     period: "2020",
@@ -212,17 +226,21 @@ export const experiences = [
   },
 ];
 
-// ---- [isi] Ganti dengan sertifikat asli; url boleh null jika tidak ada link verifikasi ----
+// From the LinkedIn profile. Add issuer, year or a verification url when known.
 export const certificates: {
   title: string;
-  issuer: string;
-  year: string;
+  kind: "Certificate" | "Patent";
+  issuer?: string;
+  year?: string;
   url: string | null;
   placeholder?: boolean;
 }[] = [
-  { title: "[isi] Nama sertifikat", issuer: "[isi] Penerbit", year: "[isi]", url: null, placeholder: true },
-  { title: "[isi] Nama sertifikat", issuer: "[isi] Penerbit", year: "[isi]", url: null, placeholder: true },
-  { title: "[isi] Nama sertifikat", issuer: "[isi] Penerbit", year: "[isi]", url: null, placeholder: true },
+  { title: "Sistem Manajemen Restoran dengan Menu Kode QR pada Ma-eum K-Food", kind: "Patent", url: null },
+  { title: "Belajar Penerapan Data Science dengan Microsoft Fabric dan Membangun Aplikasi Gen AI dengan Microsoft Azure", kind: "Certificate", url: null },
+  { title: "Spec-Driven Development dengan Kiro", kind: "Certificate", url: null },
+  { title: "Belajar Dasar Cloud dan Gen AI di AWS", kind: "Certificate", url: null },
+  { title: "Belajar Penerapan Data Science dengan Microsoft Fabric", kind: "Certificate", url: null },
+  { title: "Memulai Pemrograman dengan Python", kind: "Certificate", url: null },
 ];
 
 // ---- [isi] Topik yang sedang diminati / dipelajari ----

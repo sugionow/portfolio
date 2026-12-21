@@ -473,6 +473,7 @@ export default function Home() {
                           </li>
                         ))}
                       </ul>
+                      {e.tech.length > 0 && (
                       <ul className="mt-6 flex flex-wrap gap-2">
                         {e.tech.map((t) => (
                           <li key={t} className="rounded-full border border-line px-3 py-1.5 font-mono text-xs font-medium text-body">
@@ -480,6 +481,7 @@ export default function Home() {
                           </li>
                         ))}
                       </ul>
+                      )}
                     </article>
                   </div>
                 </li>
@@ -494,25 +496,33 @@ export default function Home() {
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <Reveal className="max-w-2xl">
               <Eyebrow>Growth</Eyebrow>
-              <SectionTitle>Certificates and what I&apos;m learning now</SectionTitle>
+              <SectionTitle>
+                {liveLearning.length > 0
+                  ? "Certificates and what I'm learning now"
+                  : "Certificates and recognition"}
+              </SectionTitle>
             </Reveal>
 
-            <div className="mt-14 grid gap-10 lg:grid-cols-2 lg:gap-12">
+            <div className={`mt-14 grid gap-10 lg:gap-12 ${liveCertificates.length > 0 && liveLearning.length > 0 ? "lg:grid-cols-2" : ""}`}>
               {liveCertificates.length > 0 && (
               <Reveal>
                 <h3 className="flex items-center gap-2.5 text-xl font-bold text-ink">
                   <Award className="size-5 text-accent" aria-hidden /> Certificates
                 </h3>
-                <ul className="mt-6 space-y-4">
+                <ul className={`mt-6 grid gap-4 ${liveLearning.length > 0 ? "" : "md:grid-cols-2"}`}>
                   {liveCertificates.map((c, i) => (
                     <li key={`${c.title}-${i}`} className="flex items-center gap-4 rounded-3xl border border-line bg-card p-5 shadow-card">
                       <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent">
-                        <BadgeCheck className="size-5" aria-hidden />
+                        {c.kind === "Patent" ? (
+                          <Award className="size-5" aria-hidden />
+                        ) : (
+                          <BadgeCheck className="size-5" aria-hidden />
+                        )}
                       </span>
                       <div className="min-w-0 flex-1">
                         <p className="font-bold text-ink">{c.title}</p>
                         <p className="mt-0.5 font-mono text-sm text-muted">
-                          {c.issuer} · {c.year}
+                          {[c.kind, c.issuer, c.year].filter(Boolean).join(" · ")}
                         </p>
                       </div>
                       {c.url ? (
