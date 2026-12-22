@@ -69,11 +69,13 @@ All colors are defined as CSS variables in `app/globals.css` (`:root` for light 
 | SAP Integration Hub | Solo | REST API layer over SAP functions with request logging, monitoring and CSV export |
 | E-Retur Management System | Solo | Distributor return submission, tracking and history |
 | [GOECLAIM Claim Management](https://promo.goc.co.id/) | Team (Fullstack Web Developer) | Promo claim submission with document validation and claim tracking |
+| GOC Sales Info | Team | Field sales portal: beauty advisor attendance with location checks, approvals, promotions and reporting |
 | Sales Monitoring Dashboard | Solo | Reporting on sales performance and distribution |
 | IT Asset Management System | Solo | Asset registration, lifecycle tracking and reporting |
 | GoBIP Budgeting System | Maintained | GOC budgeting information system (Go-BIP v3.0) |
 | STM Uploader | Maintained | Pulls SAP data and generates SAP cubes |
 | DDP Weekly Reporting | Maintained | Weekly DDP input and targets per salesperson and focus product |
+| Outlet Apps | Maintained | Outlet CRM with regional, distributor, area, city and outlet master data |
 
 Also maintained and extended: Incentive Management System and Deposit Slip Management System.
 

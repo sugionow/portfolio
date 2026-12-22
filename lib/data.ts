@@ -153,6 +153,15 @@ export const projects: Project[] = [
     url: "https://promo.goc.co.id/",
   },
   {
+    title: "GOC Sales Info",
+    ownership: "team",
+    category: "Sales Force Portal",
+    image: "/gsi-preview.png",
+    tags: [],
+    description:
+      "A sales info portal for field teams: beauty advisor attendance with check-in and check-out location and distance checks, approvals, promotions, transactions and reporting.",
+  },
+  {
     title: "Sales Monitoring Dashboard",
     ownership: "solo",
     category: "Sales Reporting Platform",
@@ -196,6 +205,15 @@ export const projects: Project[] = [
     tags: [],
     description:
       "Weekly DDP input and targets per salesperson and focus product, with search, filters, print and Excel export. I maintain it and add new features.",
+  },
+  {
+    title: "Outlet Apps",
+    ownership: "maintained",
+    category: "Outlet CRM",
+    image: "/outlet-preview.png",
+    tags: [],
+    description:
+      "An outlet CRM with master data for regions, distributors, areas, cities, outlets and outlet groups. I maintain it and add new features.",
   },
   // ---- [isi] Slot project baru: ganti isinya dengan project asli, lalu hapus "placeholder: true" ----
   {
