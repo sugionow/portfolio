@@ -11,6 +11,7 @@ Live site: [https://sugiono.my.id](https://sugiono.my.id)
 | ![Hero, light mode](public/preview.png) | ![Hero, dark mode](public/preview-dark.png) |
 | ![About section, light mode](public/preview-about.png) | ![About section, dark mode](public/preview-about-dark.png) |
 | ![Portfolio, light mode](public/preview-portfolio.png) | ![Portfolio, dark mode](public/preview-portfolio-dark.png) |
+| ![Experience timeline, light mode](public/preview-experience.png) | ![Experience timeline, dark mode](public/preview-experience-dark.png) |
 | ![Certificates and learning, light mode](public/preview-growth.png) | ![Certificates and learning, dark mode](public/preview-growth-dark.png) |
 | ![Blog list, light mode](public/preview-blog.png) | ![Blog list, dark mode](public/preview-blog-dark.png) |
 | ![Blog article, light mode](public/preview-article.png) | ![Blog article, dark mode](public/preview-article-dark.png) |
@@ -151,7 +152,8 @@ components/
   reveal.tsx          scroll fade-in wrapper
   animated-text.tsx   3D headline letters, heading word reveal, stat counters
   hero-chips.tsx      skill chips around the hero photo
-  projects-grid.tsx   portfolio grid with Solo / Collaboration filters
+  projects-grid.tsx   portfolio grid with Solo / Collaboration / Maintained filters
+  show-more.tsx       "Show more" button and collapsible list (projects, certificates, experience)
   post-card.tsx       blog article card
 lib/
   data.ts             site content
