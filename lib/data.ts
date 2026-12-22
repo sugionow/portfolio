@@ -108,7 +108,7 @@ export const projects: Project[] = [
     ownership: "solo",
     category: "Recruitment Platform",
     image: "/career-portal.png",
-    tags: ["Laravel", "MySQL", "REST API", "Tailwind CSS"],
+    tags: ["Laravel", "React", "React Router", "PHP", "MySQL"],
     description:
       "A recruitment portal to manage vacancies, candidate pipelines, and hiring workflows in a more structured way.",
     url: "https://career.goc.co.id/",
@@ -118,7 +118,7 @@ export const projects: Project[] = [
     ownership: "solo",
     category: "Brand Website",
     image: "/nerman-preview.png",
-    tags: ["WordPress", "Elementor"],
+    tags: ["WordPress", "Elementor", "PHP", "MySQL", "Swiper"],
     description:
       "The official site for Nerman, a men's personal care brand: product pages, articles and tips, and store information.",
     url: "https://nerman.id/",
@@ -128,7 +128,7 @@ export const projects: Project[] = [
     ownership: "solo",
     category: "Integration Monitoring",
     image: "/sap-hub-preview.png",
-    tags: ["REST API", "SAP", "Monitoring"],
+    tags: ["Laravel", "Filament", "Livewire", "Tailwind CSS", "Pusher", "SAP"],
     description:
       "A REST API layer over SAP functions for work orders and shipping preparations, with a dashboard that logs every request by client, endpoint, SAP function and HTTP status, plus CSV export.",
   },
@@ -137,7 +137,7 @@ export const projects: Project[] = [
     ownership: "solo",
     category: "Return Workflow Platform",
     image: "/eretur-preview.png",
-    tags: ["Laravel", "MySQL", "JavaScript"],
+    tags: ["Laravel", "Filament", "Livewire", "Tailwind CSS", "Pusher", "MySQL"],
     description:
       "A distributor return platform covering submission, tracking, and return history in one operational flow.",
   },
@@ -147,7 +147,7 @@ export const projects: Project[] = [
     role: "Fullstack Web Developer",
     category: "Claim Submission System",
     image: "/claim-preview.png",
-    tags: ["Laravel", "PHP", "MySQL"],
+    tags: ["Laravel", "PHP", "MySQL", "Bootstrap", "jQuery"],
     description:
       "A promo claim portal for distributors with document requirements, validation flow, and claim checking process.",
     url: "https://promo.goc.co.id/",
@@ -157,7 +157,7 @@ export const projects: Project[] = [
     ownership: "team",
     category: "Sales Force Portal",
     image: "/gsi-preview.png",
-    tags: [],
+    tags: ["Laravel", "PHP", "Bootstrap", "jQuery", "Select2"],
     description:
       "A sales info portal for field teams: beauty advisor attendance with check-in and check-out location and distance checks, approvals, promotions, transactions and reporting.",
   },
@@ -184,7 +184,7 @@ export const projects: Project[] = [
     ownership: "maintained",
     category: "Budgeting Information System",
     image: "/gobip-preview.png",
-    tags: [],
+    tags: ["Laravel", "PHP", "Bootstrap", "jQuery", "D3.js"],
     description:
       "GOC's budgeting information system (Go-BIP v3.0) for planning and tracking budgets. I maintain it and add new features.",
   },
@@ -193,7 +193,7 @@ export const projects: Project[] = [
     ownership: "maintained",
     category: "SAP Data Integration",
     image: "/stm-preview.png",
-    tags: ["SAP"],
+    tags: ["PHP", "Bootstrap", "jQuery", "Chart.js", "SAP"],
     description:
       "Pulls data from SAP and generates SAP cubes, with master data, settings and transaction modules. I maintain it and add new features.",
   },
@@ -214,6 +214,24 @@ export const projects: Project[] = [
     tags: [],
     description:
       "An outlet CRM with master data for regions, distributors, areas, cities, outlets and outlet groups. I maintain it and add new features.",
+  },
+  {
+    title: "Incentive Management System",
+    ownership: "maintained",
+    category: "Sales Incentives",
+    image: "/incentive-preview.png",
+    tags: ["Laravel", "PHP", "Bootstrap", "jQuery", "Chart.js"],
+    description:
+      "GOIS: monthly incentives per salesperson by position and business line, with processing and locking, monitoring, forms and reports. I maintain it and add new features.",
+  },
+  {
+    title: "Deposit Slip Management System",
+    ownership: "maintained",
+    category: "Finance Operations",
+    image: "/eslip-preview.png",
+    tags: ["Laravel", "PHP", "Bootstrap", "jQuery", "D3.js"],
+    description:
+      "e-Slip: bank deposit and transfer slips for BCA, Panin and Mandiri, with monthly recaps, receivers and usage charts. I maintain it and add new features.",
   },
   // ---- [isi] Slot project baru: ganti isinya dengan project asli, lalu hapus "placeholder: true" ----
   {
@@ -338,11 +356,6 @@ export const learning: {
   },
 ];
 
-// Systems I maintain and extend (not built from scratch), shown under the portfolio grid.
-export const maintainedSystems = [
-  { title: "Incentive Management System", note: "Maintenance and new features" },
-  { title: "Deposit Slip Management System", note: "Maintenance and new features" },
-];
 
 // Absolute hash links so the menu also works from /blog pages
 export const navLinks = [

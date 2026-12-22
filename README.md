@@ -24,7 +24,7 @@ The layout follows the Developer X template as its reference, re-colored to Sugi
 - **Sections**: Quick links, About, Services (frontend, backend, data) with a two-row tools marquee, Portfolio, a call-to-action band, the Experience timeline, Growth (certificates and what I'm learning), Contact, and Footer
 - **Hero skills**: eight skill chips with real logos around the portrait (React, TypeScript, Tailwind CSS, MySQL, Laravel, PHP, REST API, SQL Server)
 - **Tools marquee**: two rows of the tech stack; the first runs right to left, the second left to right, and both pause on hover
-- **Portfolio**: a compact project grid (four columns on desktop) with filters for All, Solo build, Collaboration and Maintained. Every card shows whether I built it end to end, built it with a team (with my role), or maintain and extend an existing system, and public systems get a "Live site" link. Below the grid, "Also maintained and extended" lists live systems I maintain and add features to
+- **Portfolio**: a compact project grid (four columns on desktop) with filters for All, Solo build, Collaboration and Maintained. Every card shows whether I built it end to end, built it with a team (with my role), or maintain and extend an existing system, and public systems get a "Live site" link.
 - **Growth**: a patent and eight certificates with issuer and date (Dicoding certificates link to their public verification page), plus three topics I'm currently learning
 - **Blog**: articles at `/blog` ([sugiono.my.id/blog](https://sugiono.my.id/blog)), written in a Sanity Studio embedded at `/studio`. Article pages use a readable column with headings, lists, quotes, images and code blocks with a language label, plus the cover as the social share image
 - **Light / dark mode**: follows the system setting on the first visit and remembers the visitor's choice
@@ -76,8 +76,9 @@ All colors are defined as CSS variables in `app/globals.css` (`:root` for light 
 | STM Uploader | Maintained | Pulls SAP data and generates SAP cubes |
 | DDP Weekly Reporting | Maintained | Weekly DDP input and targets per salesperson and focus product |
 | Outlet Apps | Maintained | Outlet CRM with regional, distributor, area, city and outlet master data |
+| Incentive Management System | Maintained | Monthly sales incentives with processing, locking and reports (Laravel) |
+| Deposit Slip Management System | Maintained | Bank deposit and transfer slips with recaps and usage charts (Laravel) |
 
-Also maintained and extended: Incentive Management System and Deposit Slip Management System.
 
 ## Experience
 
@@ -116,7 +117,6 @@ All text lives in `lib/data.ts`. This includes the profile, stats, hero skills, 
 
 - **Projects**: set `ownership` to `"solo"` (built end to end by me), `"team"` (collaboration) or `"maintained"` (an existing system I maintain and extend), give team projects a `role`, and add `url` for a "Live site" link. Leave `image` as `null` until a screenshot is ready.
 - **Certificates**: `title`, `kind` (`"Certificate"` or `"Patent"`), optional `issuer` and `year`, and a `url` (or `null`) for the "Verify" link.
-- **Maintained systems**: `maintainedSystems` holds systems I maintain and extend rather than built from scratch.
 - **Learning**: `topic`, a short `note`, and a `status` of `Learning`, `Exploring` or `Building`.
 
 Entries marked `placeholder: true` with `[isi]` text are slots waiting for real content. They are hidden on the site until the placeholder flag is removed, and a team `role` that still contains `[isi]` is hidden too. The Growth section only appears when it has real certificates or learning topics.

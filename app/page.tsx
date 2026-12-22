@@ -12,7 +12,6 @@ import {
   Award,
   BadgeCheck,
   Sparkles,
-  Wrench,
 } from "lucide-react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import Navbar from "@/components/navbar";
@@ -25,7 +24,6 @@ import {
   certificates,
   companies,
   learning,
-  maintainedSystems,
   experiences,
   navLinks,
   profile,
@@ -387,23 +385,6 @@ export default function Home() {
             <div className="mt-12">
               <ProjectsGrid projects={liveProjects} />
             </div>
-
-            <Reveal className="mt-12">
-              <h3 className="flex items-center gap-2.5 text-lg font-bold text-ink">
-                <Wrench className="size-5 text-accent" aria-hidden /> Also maintained and extended
-              </h3>
-              <p className="mt-2 max-w-2xl text-muted">
-                Live systems I keep running and grow with new features.
-              </p>
-              <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-                {maintainedSystems.map((m) => (
-                  <li key={m.title} className="rounded-3xl border border-line bg-card p-5 shadow-card">
-                    <p className="font-bold text-ink">{m.title}</p>
-                    <p className="mt-1 font-mono text-sm text-muted">{m.note}</p>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
           </div>
         </section>
 
