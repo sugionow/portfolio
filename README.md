@@ -165,7 +165,7 @@ sanity.config.ts      Studio configuration
 public/
   images/             photos and project previews
   icons/              tech stack icons
-  sugiono-cv.docx     resume
+  sugiono-cv.pdf      resume (English, full-stack), downloaded as Sugiono-CV-English-FullStack.pdf
 ```
 
 ## Local Development

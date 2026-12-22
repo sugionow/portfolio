@@ -9,7 +9,7 @@ export const profile = {
   email: "soegiono1998@gmail.com",
   github: "https://github.com/sugionow",
   linkedin: "https://linkedin.com/in/sugiono-gio-b92b2617b",
-  resume: "/sugiono-cv.docx",
+  resume: "/sugiono-cv.pdf",
   intro:
     "I build enterprise web systems end to end: database design and REST APIs with Laravel, through to responsive React dashboards that real operational teams use every day.",
   about: [

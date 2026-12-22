@@ -180,7 +180,7 @@ export default function Home() {
                   <a href="#contact" className={btnPrimary}>
                     Hire me <ArrowUpRight className="size-5" />
                   </a>
-                  <a href={profile.resume} download className={btnSecondary}>
+                  <a href={profile.resume} download="Sugiono-CV-English-FullStack.pdf" className={btnSecondary}>
                     CV <Download className="size-5" />
                   </a>
                 </div>
@@ -416,7 +416,7 @@ export default function Home() {
                       </a>
                       <a
                         href={profile.resume}
-                        download
+                        download="Sugiono-CV-English-FullStack.pdf"
                         className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/40 px-7 py-3.5 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white/10"
                       >
                         Download CV <Download className="size-5" />
