@@ -24,7 +24,7 @@ The layout follows the Developer X template as its reference, re-colored to Sugi
 - **Sections**: Quick links, About, Services (frontend, backend, data) with a two-row tools marquee, Portfolio, a call-to-action band, the Experience timeline, Growth (certificates and what I'm learning), Contact, and Footer
 - **Hero skills**: eight skill chips with real logos around the portrait (React, TypeScript, Tailwind CSS, MySQL, Laravel, PHP, REST API, SQL Server)
 - **Tools marquee**: two rows of the tech stack; the first runs right to left, the second left to right, and both pause on hover
-- **Portfolio**: a project grid with filters for All, Solo build and Collaboration. Every card shows whether I built it end to end or with a team, and team projects show my role. Below the grid, "Also maintained and extended" lists live systems I maintain and add features to
+- **Portfolio**: a compact project grid (four columns on desktop) with filters for All, Solo build, Collaboration and Maintained. Every card shows whether I built it end to end, built it with a team (with my role), or maintain and extend an existing system, and public systems get a "Live site" link. Below the grid, "Also maintained and extended" lists live systems I maintain and add features to
 - **Growth**: a patent and eight certificates with issuer and date (Dicoding certificates link to their public verification page), plus three topics I'm currently learning
 - **Blog**: articles at `/blog` ([sugiono.my.id/blog](https://sugiono.my.id/blog)), written in a Sanity Studio embedded at `/studio`. Article pages use a readable column with headings, lists, quotes, images and code blocks with a language label, plus the cover as the social share image
 - **Light / dark mode**: follows the system setting on the first visit and remembers the visitor's choice
@@ -64,13 +64,18 @@ All colors are defined as CSS variables in `app/globals.css` (`:root` for light 
 
 | Project | Built | What it does |
 | --- | --- | --- |
-| GOC Career Portal | Solo | Recruitment platform for vacancies, candidate pipelines and hiring workflows |
+| [GOC Career Portal](https://career.goc.co.id/) | Solo | Recruitment platform for vacancies, candidate pipelines and hiring workflows |
+| [Nerman Brand Website](https://nerman.id/) | Solo | Men's personal care brand site with products, articles and store info (WordPress, Elementor) |
+| SAP Integration Hub | Solo | REST API layer over SAP functions with request logging, monitoring and CSV export |
 | E-Retur Management System | Solo | Distributor return submission, tracking and history |
-| GOECLAIM Claim Management | Team (Fullstack Web Developer) | Promo claim submission with document validation |
+| [GOECLAIM Claim Management](https://promo.goc.co.id/) | Team (Fullstack Web Developer) | Promo claim submission with document validation and claim tracking |
 | Sales Monitoring Dashboard | Solo | Reporting on sales performance and distribution |
 | IT Asset Management System | Solo | Asset registration, lifecycle tracking and reporting |
+| GoBIP Budgeting System | Maintained | GOC budgeting information system (Go-BIP v3.0) |
+| STM Uploader | Maintained | Pulls SAP data and generates SAP cubes |
+| DDP Weekly Reporting | Maintained | Weekly DDP input and targets per salesperson and focus product |
 
-Also maintained and extended: Budgeting System, Incentive Management System and Deposit Slip Management System.
+Also maintained and extended: Incentive Management System and Deposit Slip Management System.
 
 ## Experience
 
@@ -107,7 +112,7 @@ Also maintained and extended: Budgeting System, Incentive Management System and 
 
 All text lives in `lib/data.ts`. This includes the profile, stats, hero skills, services, tech stack, projects, experience, certificates, learning topics and navigation links. Edit that file to update the site without touching the layout.
 
-- **Projects**: set `ownership` to `"solo"` (built end to end by me) or `"team"` (collaboration), and give team projects a `role`. Leave `image` as `null` until a screenshot is ready.
+- **Projects**: set `ownership` to `"solo"` (built end to end by me), `"team"` (collaboration) or `"maintained"` (an existing system I maintain and extend), give team projects a `role`, and add `url` for a "Live site" link. Leave `image` as `null` until a screenshot is ready.
 - **Certificates**: `title`, `kind` (`"Certificate"` or `"Patent"`), optional `issuer` and `year`, and a `url` (or `null`) for the "Verify" link.
 - **Maintained systems**: `maintainedSystems` holds systems I maintain and extend rather than built from scratch.
 - **Learning**: `topic`, a short `note`, and a `status` of `Learning`, `Exploring` or `Building`.

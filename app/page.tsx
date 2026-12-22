@@ -395,7 +395,7 @@ export default function Home() {
               <p className="mt-2 max-w-2xl text-muted">
                 Live systems I keep running and grow with new features.
               </p>
-              <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+              <ul className="mt-6 grid gap-4 sm:grid-cols-2">
                 {maintainedSystems.map((m) => (
                   <li key={m.title} className="rounded-3xl border border-line bg-card p-5 shadow-card">
                     <p className="font-bold text-ink">{m.title}</p>

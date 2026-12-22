@@ -92,8 +92,8 @@ export type Project = {
   title: string;
   category: string;
   image: string | null;
-  /** "solo": built end to end by me. "team": collaboration, with my role. */
-  ownership: "solo" | "team";
+  /** "solo": built end to end by me. "team": collaboration, with my role. "maintained": an existing system I maintain and extend. */
+  ownership: "solo" | "team" | "maintained";
   role?: string;
   tags: string[];
   description: string;
@@ -107,7 +107,7 @@ export const projects: Project[] = [
     title: "GOC Career Portal",
     ownership: "solo",
     category: "Recruitment Platform",
-    image: "/career-preview.png",
+    image: "/career-portal.png",
     tags: ["Laravel", "MySQL", "REST API", "Tailwind CSS"],
     description:
       "A recruitment portal to manage vacancies, candidate pipelines, and hiring workflows in a more structured way.",
@@ -169,6 +169,33 @@ export const projects: Project[] = [
     tags: ["Laravel", "Bootstrap", "MySQL", "jQuery"],
     description:
       "Asset registration, lifecycle tracking, monitoring, and reporting for internal IT operations at PT Speedlab Indonesia.",
+  },
+  {
+    title: "GoBIP Budgeting System",
+    ownership: "maintained",
+    category: "Budgeting Information System",
+    image: "/gobip-preview.png",
+    tags: [],
+    description:
+      "GOC's budgeting information system (Go-BIP v3.0) for planning and tracking budgets. I maintain it and add new features.",
+  },
+  {
+    title: "STM Uploader",
+    ownership: "maintained",
+    category: "SAP Data Integration",
+    image: "/stm-preview.png",
+    tags: ["SAP"],
+    description:
+      "Pulls data from SAP and generates SAP cubes, with master data, settings and transaction modules. I maintain it and add new features.",
+  },
+  {
+    title: "DDP Weekly Reporting",
+    ownership: "maintained",
+    category: "Sales Reporting",
+    image: "/ddp-preview.png",
+    tags: [],
+    description:
+      "Weekly DDP input and targets per salesperson and focus product, with search, filters, print and Excel export. I maintain it and add new features.",
   },
   // ---- [isi] Slot project baru: ganti isinya dengan project asli, lalu hapus "placeholder: true" ----
   {
@@ -295,7 +322,6 @@ export const learning: {
 
 // Systems I maintain and extend (not built from scratch), shown under the portfolio grid.
 export const maintainedSystems = [
-  { title: "Budgeting System", note: "Maintenance and new features" },
   { title: "Incentive Management System", note: "Maintenance and new features" },
   { title: "Deposit Slip Management System", note: "Maintenance and new features" },
 ];
