@@ -32,7 +32,7 @@ The layout follows the Developer X template as its reference, re-colored to Sugi
 - **Light / dark mode**: follows the system setting on the first visit and remembers the visitor's choice
 - **Motion** (Framer Motion, in `components/animated-text.tsx` and `components/reveal.tsx`):
   - "Fullstack" flips in letter by letter in 3D, and "Developer" rises out of a mask with a 3D tilt
-  - Stat numbers (3+, 7+, 4) count up from 0 when they scroll into view
+  - Stat numbers (3+, 14+, 4) count up from 0 when they scroll into view
   - Section headings rise in word by word, and content blocks fade in on scroll
   - Every animation and marquee turns off when `prefers-reduced-motion` is set, so text and numbers show immediately
 - **Typography**: Plus Jakarta Sans for the interface and JetBrains Mono for code-style labels

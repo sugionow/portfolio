@@ -20,7 +20,7 @@ export const profile = {
 
 export const stats = [
   { value: "3+", label: "Years of experience" },
-  { value: "7+", label: "Enterprise systems delivered" },
+  { value: "14+", label: "Systems delivered" },
   { value: "4", label: "Companies worked with" },
 ];
 

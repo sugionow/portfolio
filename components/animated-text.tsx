@@ -112,7 +112,7 @@ export function WordsReveal({ text }: { text: string }) {
 }
 
 /**
- * Counts a stat like "7+" up from 0 when it enters the viewport.
+ * Counts a stat like "14+" up from 0 when it enters the viewport.
  * The final value is server-rendered, so it reads correctly without JS.
  */
 export function CountUp({ value, className }: { value: string; className?: string }) {
