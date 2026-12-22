@@ -26,14 +26,14 @@ The layout follows the Developer X template as its reference, re-colored to Sugi
 - **Hero skills**: eight skill chips with real logos around the portrait (React, TypeScript, Tailwind CSS, MySQL, Laravel, PHP, REST API, SQL Server)
 - **Tools marquee**: two rows of the tech stack; the first runs right to left, the second left to right, and both pause on hover
 - **Portfolio**: a compact project grid (four columns on desktop) with filters for All, Solo build, Collaboration and Maintained. Each filter shows four cards first, and a "Show more" button reveals the rest. Every card shows whether I built it end to end, built it with a team (with my role), or maintain and extend an existing system, public systems get a "Live site" link, and the tech tags follow what Wappalyzer detects on each live system.
-- **Growth**: a patent and eight certificates with issuer and date (Dicoding certificates link to their public verification page), plus three topics I'm currently learning. The first four certificates are shown, and the rest open with "Show more"
+- **Growth**: a copyright registration and eight certificates with issuer and date (Dicoding certificates link to their public verification page), plus three topics I'm currently learning. The first four certificates are shown, and the rest open with "Show more"
 - **Experience**: a timeline that shows the two latest roles, with earlier roles behind a "Show more" button
 - **Show more lists**: hidden items stay in the HTML so search engines still read them; the button reports `aria-expanded`, and collapsing scrolls back to the top of the list
 - **Blog**: articles at `/blog` ([sugiono.my.id/blog](https://sugiono.my.id/blog)), written in a Sanity Studio embedded at `/studio`. Article pages use a readable column with headings, lists, quotes, images and code blocks with a language label, plus the cover as the social share image
 - **Light / dark mode**: follows the system setting on the first visit and remembers the visitor's choice
 - **Motion** (Framer Motion, in `components/animated-text.tsx` and `components/reveal.tsx`):
   - "Fullstack" flips in letter by letter in 3D, and "Developer" rises out of a mask with a 3D tilt
-  - Stat numbers (3+, 14+, 4) count up from 0 when they scroll into view
+  - Stat numbers (4+, 14+, 5) count up from 0 when they scroll into view
   - Section headings rise in word by word, and content blocks fade in on scroll
   - Every animation and marquee turns off when `prefers-reduced-motion` is set, so text and numbers show immediately
 - **Typography**: Plus Jakarta Sans for the interface and JetBrains Mono for code-style labels
@@ -57,7 +57,7 @@ All colors are defined as CSS variables in `app/globals.css` (`:root` for light 
 ## Profile
 
 - Name: Sugiono
-- Role: Fullstack Developer (Laravel, React, MySQL / SQL Server)
+- Role: Full-Stack Developer (Laravel, React, TypeScript, SQL Server)
 - Website: [https://sugiono.my.id](https://sugiono.my.id)
 - GitHub: [https://github.com/sugionow](https://github.com/sugionow)
 - LinkedIn: [https://linkedin.com/in/sugiono-gio-b92b2617b](https://linkedin.com/in/sugiono-gio-b92b2617b)
@@ -67,14 +67,14 @@ All colors are defined as CSS variables in `app/globals.css` (`:root` for light 
 
 | Project | Built | Stack | What it does |
 | --- | --- | --- | --- |
-| [GOC Career Portal](https://career.goc.co.id/) | Solo | Laravel, React, React Router, MySQL | Recruitment platform for vacancies, candidate pipelines and hiring workflows |
-| [Magnum Ink Tattoo Studio](https://magnumink.com.au/) | Solo (freelance) | Laravel, PHP, Tailwind CSS | Tattoo studio site for an Australian client: portfolio, artists, styles, pricing, enquiries and FAQs, with an admin panel |
+| [GOC Career Portal](https://career.goc.co.id/) | Solo | Laravel, React, React Router, MySQL | Online applications, hiring pipeline and auto-scored psychometric tests |
+| [Magnum Ink Tattoo Studio](https://magnumink.com.au/) | Solo (freelance) | Laravel, Filament, Tailwind CSS | Tattoo studio site for an Australian client: portfolio, artists, styles, pricing, enquiries and FAQs, with an admin panel |
 | [Nerman Brand Website](https://nerman.id/) | Solo | WordPress, Elementor, PHP, Swiper | Men's personal care brand site with products, articles and store info |
 | SAP Integration Hub | Solo | Laravel, Filament, Livewire, Tailwind CSS, Pusher, SAP | REST API layer over SAP functions with request logging, monitoring and CSV export |
-| E-Retur Management System | Solo | Laravel, Filament, Livewire, Tailwind CSS, Pusher, MySQL | Distributor return submission, tracking and history |
-| [GOECLAIM Claim Management](https://promo.goc.co.id/) | Team (Fullstack Web Developer) | Laravel, MySQL, Bootstrap, jQuery | Promo claim submission with document validation and claim tracking |
-| GOC Sales Info | Team (Fullstack Web Developer) | Laravel, Bootstrap, jQuery, Select2 | Field sales portal: beauty advisor attendance with location checks, approvals, promotions and reporting |
-| Sales Monitoring Dashboard | Solo | Laravel, SQL Server | Reporting on sales performance and distribution |
+| E-Retur Management System | Solo | Laravel, Filament, Livewire, Tailwind CSS, Pusher, MySQL | 8 tracked approval stages for 490+ returns from 50+ distributor branches |
+| [GOECLAIM Claim Management](https://promo.goc.co.id/) | Team (Fullstack Web Developer) | Laravel, MySQL, Bootstrap, jQuery | Online promo claims with document checks and tracking for 200+ distributor branches |
+| GOC Sales Info | Team (Fullstack Web Developer) | Laravel, Bootstrap, jQuery, Select2 | Portal where around 400 beauty advisors record attendance with location checks, plus promotions and transactions |
+| Sales Monitoring Dashboard | Solo | Laravel, SQL Server | Sales reporting in seconds instead of hours in Excel |
 | IT Asset Management System | Solo | Laravel, Bootstrap, MySQL, jQuery | Asset registration, lifecycle tracking and reporting |
 | GoBIP Budgeting System | Maintained | Laravel, Bootstrap, jQuery, D3.js | GOC budgeting information system (Go-BIP v3.0) |
 | STM Uploader | Maintained | PHP, Bootstrap, jQuery, Chart.js, SAP | Pulls SAP data and generates SAP cubes |
@@ -88,14 +88,15 @@ All colors are defined as CSS variables in `app/globals.css` (`:root` for light 
 
 | Company | Role | Period |
 | --- | --- | --- |
-| PT Gloria Origita Cosmetics | IT Programmer | 2023 - Present |
-| PT Speedlab Indonesia | IT Programmer | 2022 - 2023 |
-| Maeum K-Food | Fullstack Developer | 2021 |
-| Can Creative Semarang | Backend Web Developer Intern | 2020 |
+| PT Gloria Origita Cosmetics, Jakarta | IT Programmer | Aug 2023 - Present |
+| Magnum Ink Tattoo Studio, Australia | Full-Stack Developer (Freelance) | Dec 2026 - Present |
+| Speedlab Indonesia, Jakarta | IT Staff (Contract) | Dec 2022 - Jun 2023 |
+| Maeum K-Food, Tegal | Full-Stack Developer (Freelance) | Oct 2021 - Dec 2021 |
+| CAN Creative, Semarang | Backend Developer (Intern) | Aug 2020 - Oct 2020 |
 
-## Certificates and Patent
+## Certificates and Copyright
 
-- Patent: Sistem Manajemen Restoran dengan Menu Kode QR pada Ma-eum K-Food
+- Copyright: Sistem Manajemen Restoran dengan Menu Kode QR pada Ma-eum K-Food (No. EC00202240341, 2022)
 - Belajar Penerapan Data Science dengan Microsoft Fabric dan Membangun Aplikasi Gen AI dengan Microsoft Azure (Microsoft Elevate, 2026)
 - Membangun Aplikasi Gen AI dengan Microsoft Azure (Dicoding, 2026)
 - Belajar Penerapan Data Science dengan Microsoft Fabric (Dicoding, 2026)
@@ -120,7 +121,7 @@ All colors are defined as CSS variables in `app/globals.css` (`:root` for light 
 All text lives in `lib/data.ts`. This includes the profile, stats, hero skills, services, tech stack, projects, experience, certificates, learning topics and navigation links. Edit that file to update the site without touching the layout.
 
 - **Projects**: set `ownership` to `"solo"` (built end to end by me), `"team"` (collaboration) or `"maintained"` (an existing system I maintain and extend), give team projects a `role`, and add `url` for a "Live site" link. Leave `image` as `null` until a screenshot is ready.
-- **Certificates**: `title`, `kind` (`"Certificate"` or `"Patent"`), optional `issuer` and `year`, and a `url` (or `null`) for the "Verify" link.
+- **Certificates**: `title`, `kind` (`"Certificate"` or `"Copyright"`), optional `issuer` and `year`, and a `url` (or `null`) for the "Verify" link.
 - **Learning**: `topic`, a short `note`, and a `status` of `Learning`, `Exploring` or `Building`.
 
 Entries marked `placeholder: true` with `[isi]` text are slots waiting for real content. They are hidden on the site until the placeholder flag is removed, and a team `role` that still contains `[isi]` is hidden too. The Growth section only appears when it has real certificates or learning topics.

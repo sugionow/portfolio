@@ -473,6 +473,7 @@ export default function Home() {
                         </div>
                       </div>
                       <p className="mt-5 leading-relaxed text-muted">{e.description}</p>
+                      {e.points.length > 0 && (
                       <ul className="mt-5 space-y-2">
                         {e.points.map((pt) => (
                           <li key={pt} className="flex gap-3 text-body">
@@ -481,6 +482,7 @@ export default function Home() {
                           </li>
                         ))}
                       </ul>
+                      )}
                       {e.tech.length > 0 && (
                       <ul className="mt-6 flex flex-wrap gap-2">
                         {e.tech.map((t) => (
@@ -527,7 +529,7 @@ export default function Home() {
                   {liveCertificates.map((c, i) => (
                     <li key={`${c.title}-${i}`} className="flex items-center gap-4 rounded-3xl border border-line bg-card p-5 shadow-card">
                       <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent">
-                        {c.kind === "Patent" ? (
+                        {c.kind === "Copyright" ? (
                           <Award className="size-5" aria-hidden />
                         ) : (
                           <BadgeCheck className="size-5" aria-hidden />

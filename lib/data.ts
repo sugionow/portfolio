@@ -13,22 +13,23 @@ export const profile = {
   intro:
     "I build enterprise web systems end to end: database design and REST APIs with Laravel, through to responsive React dashboards that real operational teams use every day.",
   about: [
-    "I am a fullstack web developer with 3+ years of experience delivering enterprise applications using Laravel, PHP, React, MySQL, SQL Server, and REST APIs.",
-    "My work covers recruitment, budgeting, incentive, claim, return management, sales monitoring, and asset management systems. I enjoy turning business requirements into stable systems that are structured, maintainable, and usable by real operational teams.",
+    "I am a full-stack web developer with 4 years of experience building business applications, from Laravel REST APIs and SQL databases to React and Bootstrap interfaces.",
+    "I have replaced paper, email and Excel work with online systems for recruitment, returns, promo claims and sales reporting, and I work end to end, from requirements to deployment.",
   ],
 };
 
 export const stats = [
-  { value: "3+", label: "Years of experience" },
+  { value: "4+", label: "Years of experience" },
   { value: "14+", label: "Systems delivered" },
-  { value: "4", label: "Companies worked with" },
+  { value: "5", label: "Companies worked with" },
 ];
 
 export const companies = [
   "PT Gloria Origita Cosmetics",
-  "PT Speedlab Indonesia",
+  "Magnum Ink Tattoo Studio",
+  "Speedlab Indonesia",
   "Maeum K-Food",
-  "Can Creative Semarang",
+  "CAN Creative",
 ];
 
 // Devicon SVGs (MIT), self-hosted in public/icons.
@@ -110,7 +111,7 @@ export const projects: Project[] = [
     image: "/career-portal.png",
     tags: ["Laravel", "React", "React Router", "PHP", "MySQL"],
     description:
-      "A recruitment portal to manage vacancies, candidate pipelines, and hiring workflows in a more structured way.",
+      "Online applications, a hiring pipeline HR can monitor in one place, and psychometric tests with automatic scoring and candidate snapshots, replacing manual candidate screening.",
     url: "https://career.goc.co.id/",
   },
   {
@@ -118,9 +119,9 @@ export const projects: Project[] = [
     ownership: "solo",
     category: "Freelance · Australian Client",
     image: "/magnumink-preview.png",
-    tags: ["Laravel", "PHP", "Tailwind CSS"],
+    tags: ["Laravel", "Filament", "PHP", "Tailwind CSS"],
     description:
-      "A freelance website for a custom tattoo studio on the Central Coast, NSW: portfolio gallery, artist profiles, tattoo styles, pricing, an enquiry flow and FAQs, managed from its own admin panel.",
+      "A freelance website for a custom tattoo studio on the Central Coast, NSW: portfolio gallery, artist profiles, tattoo styles, pricing, an enquiry flow and FAQs, managed from a staff admin panel.",
     url: "https://magnumink.com.au/",
   },
   {
@@ -149,7 +150,7 @@ export const projects: Project[] = [
     image: "/eretur-preview.png",
     tags: ["Laravel", "Filament", "Livewire", "Tailwind CSS", "Pusher", "MySQL"],
     description:
-      "A distributor return platform covering submission, tracking, and return history in one operational flow.",
+      "Replaces paper and email with 8 tracked approval stages, handling 490+ returns from 50+ distributor branches.",
   },
   {
     title: "GOECLAIM Claim Management",
@@ -159,7 +160,7 @@ export const projects: Project[] = [
     image: "/claim-preview.png",
     tags: ["Laravel", "PHP", "MySQL", "Bootstrap", "jQuery"],
     description:
-      "A promo claim portal for distributors with document requirements, validation flow, and claim checking process.",
+      "Online promo claims with document checks and tracking for 200+ listed distributor branches, replacing paper and email claims.",
     url: "https://promo.goc.co.id/",
   },
   {
@@ -170,7 +171,7 @@ export const projects: Project[] = [
     image: "/gsi-preview.png",
     tags: ["Laravel", "PHP", "Bootstrap", "jQuery", "Select2"],
     description:
-      "A sales info portal for field teams: beauty advisor attendance with check-in and check-out location and distance checks, approvals, promotions, transactions and reporting.",
+      "A sales portal where around 400 beauty advisors record attendance with location checks, alongside approvals, promotions and transactions.",
   },
   {
     title: "Sales Monitoring Dashboard",
@@ -179,7 +180,7 @@ export const projects: Project[] = [
     image: "/monitoring-system.png",
     tags: ["Laravel", "SQL Server", "Reporting"],
     description:
-      "A sales monitoring dashboard for tracking performance, reviewing operational sales data, and supporting faster reporting decisions.",
+      "Sales reporting across sales, outlet, product and region data in seconds, instead of hours in Excel.",
   },
   {
     title: "IT Asset Management System",
@@ -188,7 +189,7 @@ export const projects: Project[] = [
     image: "/images/asset-management.svg",
     tags: ["Laravel", "Bootstrap", "MySQL", "jQuery"],
     description:
-      "Asset registration, lifecycle tracking, monitoring, and reporting for internal IT operations at PT Speedlab Indonesia.",
+      "Asset registration, monitoring, tracking and reporting in 4 modules for internal IT operations at Speedlab Indonesia.",
   },
   {
     title: "GoBIP Budgeting System",
@@ -270,69 +271,70 @@ export const experiences = [
   {
     position: "IT Programmer",
     company: "PT Gloria Origita Cosmetics",
-    period: "2023 - Present",
+    period: "Aug 2023 - Present",
     location: "Jakarta, Indonesia",
     description:
-      "Designed, developed, and maintained enterprise web applications using Laravel and modern JavaScript technologies while translating business requirements into reliable technical solutions.",
+      "Built 6 internal applications and maintained 6 more, supporting HR, sales, finance and distributor operations at a company with 990+ employees.",
     points: [
-      "Built REST APIs and integrated multiple internal systems",
-      "Handled requirement analysis, troubleshooting, testing, and deployment support",
-      "Delivered platforms for HR, sales, budgeting, claim, and operational workflows",
+      "GOC Career Portal: online applications, a hiring pipeline HR monitors in one place, and psychometric tests with automatic scoring, queue jobs and candidate snapshots",
+      "Sales Monitoring Dashboard: sales reporting cut from hours in Excel to seconds",
+      "E-Retur: 8 tracked approval stages for 490+ returns from 50+ distributor branches",
+      "Co-developed GOECLAIM for 200+ distributor branches and GOC Sales Info for around 400 beauty advisors",
+      "SAP Integration Hub: a Laravel REST API for SAP work orders and shipping with request logs",
     ],
-    tech: ["Laravel", "REST API", "React", "TypeScript", "MySQL", "SQL Server"],
+    tech: ["Laravel", "React", "Filament", "Livewire", "MySQL", "SQL Server"],
   },
   {
-    position: "IT Programmer",
-    company: "PT Speedlab Indonesia",
-    period: "2022 - 2023",
-    location: "Indonesia",
+    position: "Full-Stack Developer (Freelance)",
+    company: "Magnum Ink Tattoo Studio",
+    period: "Dec 2026 - Present",
+    location: "Australia",
     description:
-      "Built an IT Asset Management System for internal operations, including tracking, monitoring, reporting, and user support.",
-    points: [
-      "Developed asset registration and lifecycle modules",
-      "Designed tracking and reporting flows",
-      "Provided operational support for users and management",
-    ],
-    tech: ["Laravel", "Bootstrap", "MySQL", "jQuery"],
+      "Building a website for an Australian client, with a portfolio gallery, artist profiles, an enquiry flow and a staff admin panel.",
+    points: [] as string[],
+    tech: ["Laravel", "Filament", "Tailwind CSS"],
   },
   {
-    position: "Fullstack Developer",
+    position: "IT Staff (Contract)",
+    company: "Speedlab Indonesia",
+    period: "Dec 2022 - Jun 2023",
+    location: "Jakarta, Indonesia",
+    description:
+      "Built and supported an IT Asset Management System covering asset registration, monitoring, tracking and reporting in 4 modules.",
+    points: [] as string[],
+    tech: ["Laravel", "Bootstrap", "MySQL"],
+  },
+  {
+    position: "Full-Stack Developer (Freelance)",
     company: "Maeum K-Food",
-    period: "2021",
+    period: "Oct 2021 - Dec 2021",
     location: "Tegal, Indonesia",
     description:
-      "Built a restaurant management system with QR code menus for Maeum K-Food, later recorded as a patent: Sistem Manajemen Restoran dengan Menu Kode QR pada Ma-eum K-Food.",
-    points: [
-      "Developed the restaurant management system end to end",
-      "Implemented QR code menus for diners",
-    ],
+      "Developed a restaurant system where diners scan a table QR code, order from the menu and check out, and waiters serve to the table.",
+    points: ["Registered as a copyrighted program (No. EC00202240341, 2022)"],
     tech: [] as string[],
   },
   {
-    position: "Backend Web Developer Intern",
-    company: "Can Creative Semarang",
-    period: "2020",
+    position: "Backend Developer (Intern)",
+    company: "CAN Creative",
+    period: "Aug 2020 - Oct 2020",
     location: "Semarang, Indonesia",
-    description:
-      "Developed a document disposition management system using Laravel and strengthened core backend development fundamentals.",
-    points: [
-      "Built workflow-oriented backend features",
-      "Implemented data structure for document routing",
-    ],
-    tech: ["Laravel", "PHP", "MySQL"],
+    description: "Developed a Laravel and MySQL application to digitize the routing of company letters.",
+    points: [] as string[],
+    tech: ["Laravel", "MySQL"],
   },
 ];
 
-// From the LinkedIn profile (Licenses & certifications and Patents).
+// From the LinkedIn profile and the CV (copyright registration and certificates).
 export const certificates: {
   title: string;
-  kind: "Certificate" | "Patent";
+  kind: "Certificate" | "Copyright";
   issuer?: string;
   year?: string;
   url: string | null;
   placeholder?: boolean;
 }[] = [
-  { title: "Sistem Manajemen Restoran dengan Menu Kode QR pada Ma-eum K-Food", kind: "Patent", url: null },
+  { title: "Sistem Manajemen Restoran dengan Menu Kode QR pada Ma-eum K-Food", kind: "Copyright", issuer: "No. EC00202240341", year: "2022", url: null },
   { title: "Belajar Penerapan Data Science dengan Microsoft Fabric dan Membangun Aplikasi Gen AI dengan Microsoft Azure", kind: "Certificate", issuer: "Microsoft Elevate", year: "Oct 2026", url: null },
   { title: "Membangun Aplikasi Gen AI dengan Microsoft Azure", kind: "Certificate", issuer: "Dicoding Indonesia", year: "Sep 2026", url: "https://www.dicoding.com/certificates/L4PQWQ894PO1" },
   { title: "Belajar Penerapan Data Science dengan Microsoft Fabric", kind: "Certificate", issuer: "Dicoding Indonesia", year: "Sep 2026", url: "https://www.dicoding.com/certificates/07Z6Q8Q5RZQR" },
