@@ -114,6 +114,16 @@ export const projects: Project[] = [
     url: "https://career.goc.co.id/",
   },
   {
+    title: "Magnum Ink Tattoo Studio",
+    ownership: "solo",
+    category: "Freelance · Australian Client",
+    image: "/magnumink-preview.png",
+    tags: ["Laravel", "PHP", "Tailwind CSS"],
+    description:
+      "A freelance website for a custom tattoo studio on the Central Coast, NSW: portfolio gallery, artist profiles, tattoo styles, pricing, an enquiry flow and FAQs, managed from its own admin panel.",
+    url: "https://magnumink.com.au/",
+  },
+  {
     title: "Nerman Brand Website",
     ownership: "solo",
     category: "Brand Website",
@@ -155,6 +165,7 @@ export const projects: Project[] = [
   {
     title: "GOC Sales Info",
     ownership: "team",
+    role: "Fullstack Web Developer",
     category: "Sales Force Portal",
     image: "/gsi-preview.png",
     tags: ["Laravel", "PHP", "Bootstrap", "jQuery", "Select2"],
@@ -202,7 +213,7 @@ export const projects: Project[] = [
     ownership: "maintained",
     category: "Sales Reporting",
     image: "/ddp-preview.png",
-    tags: [],
+    tags: ["PHP", "Bootstrap", "jQuery", "Chart.js", "Moment.js"],
     description:
       "Weekly DDP input and targets per salesperson and focus product, with search, filters, print and Excel export. I maintain it and add new features.",
   },
@@ -211,7 +222,7 @@ export const projects: Project[] = [
     ownership: "maintained",
     category: "Outlet CRM",
     image: "/outlet-preview.png",
-    tags: [],
+    tags: ["Laravel", "PHP", "Bootstrap", "jQuery", "Select2"],
     description:
       "An outlet CRM with master data for regions, distributors, areas, cities, outlets and outlet groups. I maintain it and add new features.",
   },

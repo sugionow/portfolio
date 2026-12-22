@@ -67,17 +67,18 @@ All colors are defined as CSS variables in `app/globals.css` (`:root` for light 
 | Project | Built | Stack | What it does |
 | --- | --- | --- | --- |
 | [GOC Career Portal](https://career.goc.co.id/) | Solo | Laravel, React, React Router, MySQL | Recruitment platform for vacancies, candidate pipelines and hiring workflows |
+| [Magnum Ink Tattoo Studio](https://magnumink.com.au/) | Solo (freelance) | Laravel, PHP, Tailwind CSS | Tattoo studio site for an Australian client: portfolio, artists, styles, pricing, enquiries and FAQs, with an admin panel |
 | [Nerman Brand Website](https://nerman.id/) | Solo | WordPress, Elementor, PHP, Swiper | Men's personal care brand site with products, articles and store info |
 | SAP Integration Hub | Solo | Laravel, Filament, Livewire, Tailwind CSS, Pusher, SAP | REST API layer over SAP functions with request logging, monitoring and CSV export |
 | E-Retur Management System | Solo | Laravel, Filament, Livewire, Tailwind CSS, Pusher, MySQL | Distributor return submission, tracking and history |
 | [GOECLAIM Claim Management](https://promo.goc.co.id/) | Team (Fullstack Web Developer) | Laravel, MySQL, Bootstrap, jQuery | Promo claim submission with document validation and claim tracking |
-| GOC Sales Info | Team | Laravel, Bootstrap, jQuery, Select2 | Field sales portal: beauty advisor attendance with location checks, approvals, promotions and reporting |
+| GOC Sales Info | Team (Fullstack Web Developer) | Laravel, Bootstrap, jQuery, Select2 | Field sales portal: beauty advisor attendance with location checks, approvals, promotions and reporting |
 | Sales Monitoring Dashboard | Solo | Laravel, SQL Server | Reporting on sales performance and distribution |
 | IT Asset Management System | Solo | Laravel, Bootstrap, MySQL, jQuery | Asset registration, lifecycle tracking and reporting |
 | GoBIP Budgeting System | Maintained | Laravel, Bootstrap, jQuery, D3.js | GOC budgeting information system (Go-BIP v3.0) |
 | STM Uploader | Maintained | PHP, Bootstrap, jQuery, Chart.js, SAP | Pulls SAP data and generates SAP cubes |
-| DDP Weekly Reporting | Maintained | - | Weekly DDP input and targets per salesperson and focus product |
-| Outlet Apps | Maintained | - | Outlet CRM with regional, distributor, area, city and outlet master data |
+| DDP Weekly Reporting | Maintained | PHP, Bootstrap, jQuery, Chart.js, Moment.js | Weekly DDP input and targets per salesperson and focus product |
+| Outlet Apps | Maintained | Laravel, Bootstrap, jQuery, Select2 | Outlet CRM with regional, distributor, area, city and outlet master data |
 | Incentive Management System | Maintained | Laravel, Bootstrap, jQuery, Chart.js | Monthly sales incentives with processing, locking and reports |
 | Deposit Slip Management System | Maintained | Laravel, Bootstrap, jQuery, D3.js | Bank deposit and transfer slips with recaps and usage charts |
 
