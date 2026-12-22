@@ -1,10 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, UserRound, UsersRound, Wrench } from "lucide-react";
 import type { Project } from "@/lib/data";
+import { ShowMoreButton, scrollBackTo } from "@/components/show-more";
+
+/** Cards shown before "Show more": one row on desktop, two rows on tablet. */
+const INITIAL = 4;
 
 type Filter = "all" | "solo" | "team" | "maintained";
 
@@ -16,13 +20,17 @@ const OWNERSHIP = {
 
 export default function ProjectsGrid({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState<Filter>("all");
+  const [expanded, setExpanded] = useState(false);
+  const gridId = useId();
+  const ref = useRef<HTMLDivElement>(null);
   const counts = {
     all: projects.length,
     solo: projects.filter((p) => p.ownership === "solo").length,
     team: projects.filter((p) => p.ownership === "team").length,
     maintained: projects.filter((p) => p.ownership === "maintained").length,
   };
-  const visible = filter === "all" ? projects : projects.filter((p) => p.ownership === filter);
+  const matching = filter === "all" ? projects : projects.filter((p) => p.ownership === filter);
+  const visible = expanded ? matching : matching.slice(0, INITIAL);
 
   const filters: { key: Filter; label: string }[] = [
     { key: "all", label: "All projects" },
@@ -32,7 +40,7 @@ export default function ProjectsGrid({ projects }: { projects: Project[] }) {
   ];
 
   return (
-    <div>
+    <div ref={ref}>
       <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
         {filters.map((f) => {
           const active = filter === f.key;
@@ -41,7 +49,10 @@ export default function ProjectsGrid({ projects }: { projects: Project[] }) {
               key={f.key}
               type="button"
               aria-pressed={active}
-              onClick={() => setFilter(f.key)}
+              onClick={() => {
+                setFilter(f.key);
+                setExpanded(false);
+              }}
               className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                 active
                   ? "border-transparent bg-primary text-on-primary"
@@ -55,7 +66,7 @@ export default function ProjectsGrid({ projects }: { projects: Project[] }) {
         })}
       </div>
 
-      <motion.div layout className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <motion.div id={gridId} layout className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <AnimatePresence mode="popLayout" initial={false}>
           {visible.map((p) => (
             <motion.div
@@ -71,6 +82,19 @@ export default function ProjectsGrid({ projects }: { projects: Project[] }) {
           ))}
         </AnimatePresence>
       </motion.div>
+
+      {matching.length > INITIAL ? (
+        <ShowMoreButton
+          expanded={expanded}
+          hiddenCount={matching.length - INITIAL}
+          noun="projects"
+          controls={gridId}
+          onToggle={() => {
+            if (expanded) scrollBackTo(ref.current);
+            setExpanded(!expanded);
+          }}
+        />
+      ) : null}
     </div>
   );
 }
@@ -85,7 +109,7 @@ function ProjectCard({ project: p }: { project: Project }) {
             src={p.image}
             alt={`${p.title} preview`}
             fill
-            sizes="(min-width: 1280px) 300px, (min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+            sizes="(min-width: 1280px) 300px, (min-width: 640px) 50vw, 100vw"
             className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : (

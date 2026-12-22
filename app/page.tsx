@@ -19,6 +19,7 @@ import Reveal from "@/components/reveal";
 import ContactForm from "@/components/contact-form";
 import HeroChips from "@/components/hero-chips";
 import ProjectsGrid from "@/components/projects-grid";
+import ShowMoreList from "@/components/show-more";
 import { CountUp, RiseWord, SplitChars, WordsReveal } from "@/components/animated-text";
 import {
   certificates,
@@ -446,7 +447,14 @@ export default function Home() {
               <SectionTitle>Where I&apos;ve worked and what I delivered</SectionTitle>
             </div>
 
-            <ol className="relative mt-14 space-y-8 border-l-2 border-line pl-8 sm:pl-12">
+            <ShowMoreList
+              as="ol"
+              className="relative mt-14 space-y-8 border-l-2 border-line pl-8 sm:pl-12"
+              collapsedClassName="[&>li:nth-child(n+3)]:hidden"
+              total={experiences.length}
+              initial={2}
+              noun="earlier roles"
+            >
               {experiences.map((e) => (
                 <li key={`${e.company}-${e.period}`} className="relative">
                   <span className="absolute top-8 -left-[41px] size-4 rounded-full border-4 border-soft bg-accent ring-2 ring-accent sm:-left-[57px]" />
@@ -486,7 +494,7 @@ export default function Home() {
                   </div>
                 </li>
               ))}
-            </ol>
+            </ShowMoreList>
           </div>
         </section>
 
@@ -509,7 +517,13 @@ export default function Home() {
                 <h3 className="flex items-center gap-2.5 text-xl font-bold text-ink">
                   <Award className="size-5 text-accent" aria-hidden /> Certificates
                 </h3>
-                <ul className="mt-6 grid gap-4 md:grid-cols-2">
+                <ShowMoreList
+                  className="mt-6 grid gap-4 md:grid-cols-2"
+                  collapsedClassName="[&>li:nth-child(n+5)]:hidden"
+                  total={liveCertificates.length}
+                  initial={4}
+                  noun="certificates"
+                >
                   {liveCertificates.map((c, i) => (
                     <li key={`${c.title}-${i}`} className="flex items-center gap-4 rounded-3xl border border-line bg-card p-5 shadow-card">
                       <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent">
@@ -537,7 +551,7 @@ export default function Home() {
                       ) : null}
                     </li>
                   ))}
-                </ul>
+                </ShowMoreList>
               </Reveal>
               )}
 

@@ -24,8 +24,10 @@ The layout follows the Developer X template as its reference, re-colored to Sugi
 - **Sections**: Quick links, About, Services (frontend, backend, data) with a two-row tools marquee, Portfolio, a call-to-action band, the Experience timeline, Growth (certificates and what I'm learning), Contact, and Footer
 - **Hero skills**: eight skill chips with real logos around the portrait (React, TypeScript, Tailwind CSS, MySQL, Laravel, PHP, REST API, SQL Server)
 - **Tools marquee**: two rows of the tech stack; the first runs right to left, the second left to right, and both pause on hover
-- **Portfolio**: a compact project grid (four columns on desktop) with filters for All, Solo build, Collaboration and Maintained. Every card shows whether I built it end to end, built it with a team (with my role), or maintain and extend an existing system, and public systems get a "Live site" link.
-- **Growth**: a patent and eight certificates with issuer and date (Dicoding certificates link to their public verification page), plus three topics I'm currently learning
+- **Portfolio**: a compact project grid (four columns on desktop) with filters for All, Solo build, Collaboration and Maintained. Each filter shows four cards first, and a "Show more" button reveals the rest. Every card shows whether I built it end to end, built it with a team (with my role), or maintain and extend an existing system, public systems get a "Live site" link, and the tech tags follow what Wappalyzer detects on each live system.
+- **Growth**: a patent and eight certificates with issuer and date (Dicoding certificates link to their public verification page), plus three topics I'm currently learning. The first four certificates are shown, and the rest open with "Show more"
+- **Experience**: a timeline that shows the two latest roles, with earlier roles behind a "Show more" button
+- **Show more lists**: hidden items stay in the HTML so search engines still read them; the button reports `aria-expanded`, and collapsing scrolls back to the top of the list
 - **Blog**: articles at `/blog` ([sugiono.my.id/blog](https://sugiono.my.id/blog)), written in a Sanity Studio embedded at `/studio`. Article pages use a readable column with headings, lists, quotes, images and code blocks with a language label, plus the cover as the social share image
 - **Light / dark mode**: follows the system setting on the first visit and remembers the visitor's choice
 - **Motion** (Framer Motion, in `components/animated-text.tsx` and `components/reveal.tsx`):
@@ -62,22 +64,22 @@ All colors are defined as CSS variables in `app/globals.css` (`:root` for light 
 
 ## Featured Work
 
-| Project | Built | What it does |
-| --- | --- | --- |
-| [GOC Career Portal](https://career.goc.co.id/) | Solo | Recruitment platform for vacancies, candidate pipelines and hiring workflows |
-| [Nerman Brand Website](https://nerman.id/) | Solo | Men's personal care brand site with products, articles and store info (WordPress, Elementor) |
-| SAP Integration Hub | Solo | REST API layer over SAP functions with request logging, monitoring and CSV export |
-| E-Retur Management System | Solo | Distributor return submission, tracking and history |
-| [GOECLAIM Claim Management](https://promo.goc.co.id/) | Team (Fullstack Web Developer) | Promo claim submission with document validation and claim tracking |
-| GOC Sales Info | Team | Field sales portal: beauty advisor attendance with location checks, approvals, promotions and reporting |
-| Sales Monitoring Dashboard | Solo | Reporting on sales performance and distribution |
-| IT Asset Management System | Solo | Asset registration, lifecycle tracking and reporting |
-| GoBIP Budgeting System | Maintained | GOC budgeting information system (Go-BIP v3.0) |
-| STM Uploader | Maintained | Pulls SAP data and generates SAP cubes |
-| DDP Weekly Reporting | Maintained | Weekly DDP input and targets per salesperson and focus product |
-| Outlet Apps | Maintained | Outlet CRM with regional, distributor, area, city and outlet master data |
-| Incentive Management System | Maintained | Monthly sales incentives with processing, locking and reports (Laravel) |
-| Deposit Slip Management System | Maintained | Bank deposit and transfer slips with recaps and usage charts (Laravel) |
+| Project | Built | Stack | What it does |
+| --- | --- | --- | --- |
+| [GOC Career Portal](https://career.goc.co.id/) | Solo | Laravel, React, React Router, MySQL | Recruitment platform for vacancies, candidate pipelines and hiring workflows |
+| [Nerman Brand Website](https://nerman.id/) | Solo | WordPress, Elementor, PHP, Swiper | Men's personal care brand site with products, articles and store info |
+| SAP Integration Hub | Solo | Laravel, Filament, Livewire, Tailwind CSS, Pusher, SAP | REST API layer over SAP functions with request logging, monitoring and CSV export |
+| E-Retur Management System | Solo | Laravel, Filament, Livewire, Tailwind CSS, Pusher, MySQL | Distributor return submission, tracking and history |
+| [GOECLAIM Claim Management](https://promo.goc.co.id/) | Team (Fullstack Web Developer) | Laravel, MySQL, Bootstrap, jQuery | Promo claim submission with document validation and claim tracking |
+| GOC Sales Info | Team | Laravel, Bootstrap, jQuery, Select2 | Field sales portal: beauty advisor attendance with location checks, approvals, promotions and reporting |
+| Sales Monitoring Dashboard | Solo | Laravel, SQL Server | Reporting on sales performance and distribution |
+| IT Asset Management System | Solo | Laravel, Bootstrap, MySQL, jQuery | Asset registration, lifecycle tracking and reporting |
+| GoBIP Budgeting System | Maintained | Laravel, Bootstrap, jQuery, D3.js | GOC budgeting information system (Go-BIP v3.0) |
+| STM Uploader | Maintained | PHP, Bootstrap, jQuery, Chart.js, SAP | Pulls SAP data and generates SAP cubes |
+| DDP Weekly Reporting | Maintained | - | Weekly DDP input and targets per salesperson and focus product |
+| Outlet Apps | Maintained | - | Outlet CRM with regional, distributor, area, city and outlet master data |
+| Incentive Management System | Maintained | Laravel, Bootstrap, jQuery, Chart.js | Monthly sales incentives with processing, locking and reports |
+| Deposit Slip Management System | Maintained | Laravel, Bootstrap, jQuery, D3.js | Bank deposit and transfer slips with recaps and usage charts |
 
 
 ## Experience
